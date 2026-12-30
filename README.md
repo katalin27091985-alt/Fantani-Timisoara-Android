@@ -47,6 +47,17 @@ turbiditate) cu limite CMA și indicator conform/neconform. Rezultatele sunt
 semestriale, nu în timp real. Restul fântânilor afișează „Fără date Aquatim
 pentru această fântână”, cu link la pagina oficială.
 
+Verificare neconformități (30 decembrie 2026): dintre cele 42 de fântâni cu
+date Aquatim integrate, **niciuna nu are vreun parametru în afara limitelor
+CMA** în raportul ian–iun 2026 (bacterii coliforme, enterococi și E. coli = 0
+peste tot; amoniu ≤0,10 mg/l față de CMA 0,50; duritate totală 7–21 °G față
+de minim 5; nitrați 1 mg/l față de 50; nitriți ≤0,04 mg/l față de 0,50;
+oxidabilitate ≤1,7 mg O2/l față de 5; pesticide <0,1 µg/l față de 0,50;
+turbiditate ≤2,2 NTU față de maxim 5). Aplicația are filtrul „⚠ Neconforme
+Aquatim” și insigna „⚠ Neconformă Aquatim”, care se activează automat dacă un
+raport viitor aduce valori peste limite; deocamdată filtrul afișează mesajul
+că nu există fântâni neconforme dintre cele 42 verificate în aplicație.
+
 Actualizarea datelor: interogare Overpass pentru Timișoara
 (`amenity=drinking_water` + `man_made=water_tap`), reverse geocoding Nominatim
 (max. 1 cerere/secundă), apoi înlocuirea tabloului `FOUNTAINS` din
