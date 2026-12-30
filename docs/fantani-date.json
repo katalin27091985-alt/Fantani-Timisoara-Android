@@ -19,7 +19,8 @@
     "Oxidabilitate": "1,4",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -42,7 +43,8 @@
     "Oxidabilitate": "1,4",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -51,7 +53,25 @@
   "lon": 21.2212166,
   "address": "Strada Liege",
   "suburb": "Aradului",
-  "checkDate": "2023-01-15"
+  "checkDate": "2023-01-15",
+  "aquatim": {
+   "name": "Piața Verde",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 56,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "5",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 14481241808,
@@ -101,14 +121,50 @@
   "lon": 21.2143752,
   "address": "Calea Bogdăneștilor",
   "suburb": "Blașcovici",
-  "checkDate": "2025-05-10"
+  "checkDate": "2025-05-10",
+  "aquatim": {
+   "name": "Complex Favorit",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 64,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  }
  },
  {
   "id": 12962270272,
   "lat": 45.7522073,
   "lon": 21.190454,
   "address": "Strada Adam Müller Guttenbrunn",
-  "suburb": "Blașcovici"
+  "suburb": "Blașcovici",
+  "aquatim": {
+   "name": "Taborului",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 41,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "16",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,9",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,7"
+   }
+  }
  },
  {
   "id": 12983445164,
@@ -123,7 +179,25 @@
   "lon": 21.2216301,
   "address": "Bulevardul 16 Decembrie 1989",
   "suburb": "Cetate",
-  "checkDate": "2022-05-29"
+  "checkDate": "2022-05-29",
+  "aquatim": {
+   "name": "Parc Central",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 91,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "13",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 13208470154,
@@ -160,7 +234,8 @@
     "Oxidabilitate": "1,5",
     "Pesticide": "<0,1",
     "Turbiditate": "1,0"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -168,7 +243,25 @@
   "lat": 45.750347,
   "lon": 21.2315237,
   "address": "Strada Academician Alexandru Borza",
-  "suburb": "Cetate"
+  "suburb": "Cetate",
+  "aquatim": {
+   "name": "Parc Rozelor",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 78,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  }
  },
  {
   "id": 3512275401,
@@ -195,7 +288,8 @@
     "Oxidabilitate": "0,9",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -210,7 +304,25 @@
   "lat": 45.7564465,
   "lon": 21.2244234,
   "address": "Strada Coriolan Brediceanu",
-  "suburb": "Cetate"
+  "suburb": "Cetate",
+  "aquatim": {
+   "name": "Piața 700",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 136,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 13198001912,
@@ -263,7 +375,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,7"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -286,7 +399,8 @@
     "Oxidabilitate": "1,5",
     "Pesticide": "<0,1",
     "Turbiditate": "0,1"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -310,7 +424,8 @@
     "Oxidabilitate": "1,0",
     "Pesticide": "<0,1",
     "Turbiditate": "0,4"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -326,7 +441,25 @@
   "lat": 45.7458712,
   "lon": 21.2411069,
   "address": "Aleea F.C. Ripensia",
-  "suburb": "Complex Studențesc"
+  "suburb": "Complex Studențesc",
+  "aquatim": {
+   "name": "Sala Olimpia",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 59,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,2",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 1674041289,
@@ -334,7 +467,25 @@
   "lon": 21.2446869,
   "address": "Strada Mehadia",
   "suburb": "Complex Studențesc",
-  "checkDate": "2023-08-31"
+  "checkDate": "2023-08-31",
+  "aquatim": {
+   "name": "Miorița",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 52,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "2",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,7",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 3058729527,
@@ -356,7 +507,8 @@
     "Oxidabilitate": "1,4",
     "Pesticide": "<0,1",
     "Turbiditate": "0,4"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -379,7 +531,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,6"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -394,14 +547,50 @@
   "lat": 45.7372342,
   "lon": 21.2053575,
   "address": "Aleea Cetinei",
-  "suburb": "Dâmbovița"
+  "suburb": "Dâmbovița",
+  "aquatim": {
+   "name": "Parc Clăbucet",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 49,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 13375685925,
   "lat": 45.7327165,
   "lon": 21.2003567,
   "address": "Strada Teatrului",
-  "suburb": "Dâmbovița"
+  "suburb": "Dâmbovița",
+  "aquatim": {
+   "name": "Lacului",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 119,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  }
  },
  {
   "id": 4485254124,
@@ -438,7 +627,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,3"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -463,7 +653,8 @@
     "Oxidabilitate": "1,0",
     "Pesticide": "<0,1",
     "Turbiditate": "0,5"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -480,7 +671,25 @@
   "name": "Izvor biserică",
   "address": "Strada Béla Bartók",
   "suburb": "Elisabetin",
-  "fee": "no"
+  "fee": "no",
+  "aquatim": {
+   "name": "Biserica Studenților",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 24,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  }
  },
  {
   "id": 4487513650,
@@ -491,7 +700,25 @@
   "fee": "no",
   "bottle": "yes",
   "openingHours": "24/7",
-  "operator": "Aquatim SA"
+  "operator": "Aquatim SA",
+  "aquatim": {
+   "name": "Piața Vasile Adamachi",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 50,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,9",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 4575038573,
@@ -501,7 +728,25 @@
   "suburb": "Elisabetin",
   "fee": "no",
   "bottle": "yes",
-  "operator": "Aquatim SA"
+  "operator": "Aquatim SA",
+  "aquatim": {
+   "name": "Piața Crucii",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 27,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 5832072087,
@@ -552,7 +797,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -575,7 +821,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,4"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -602,7 +849,8 @@
     "Oxidabilitate": "1,2",
     "Pesticide": "<0,1",
     "Turbiditate": "0,5"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -639,7 +887,8 @@
     "Oxidabilitate": "1,7",
     "Pesticide": "<0,1",
     "Turbiditate": "2,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -662,7 +911,8 @@
     "Oxidabilitate": "0,9",
     "Pesticide": "<0,1",
     "Turbiditate": "0,4"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -670,7 +920,25 @@
   "lat": 45.7637883,
   "lon": 21.2812163,
   "address": "Calea Ghirodei",
-  "suburb": "Ghiroda Nouă"
+  "suburb": "Ghiroda Nouă",
+  "aquatim": {
+   "name": "Aleea Ghirodei",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 58,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "5",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 4777249223,
@@ -699,7 +967,8 @@
     "Oxidabilitate": "1,0",
     "Pesticide": "<0,1",
     "Turbiditate": "0,4"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -729,7 +998,8 @@
     "Oxidabilitate": "1,5",
     "Pesticide": "<0,1",
     "Turbiditate": "0,3"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -766,7 +1036,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "1,5"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -796,7 +1067,8 @@
     "Oxidabilitate": "1,1",
     "Pesticide": "<0,1",
     "Turbiditate": "0,8"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -820,7 +1092,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,1"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -836,7 +1109,25 @@
   "lon": 21.234865,
   "name": "AquaStrop",
   "address": "Strada Silistra",
-  "suburb": "Lipovei"
+  "suburb": "Lipovei",
+  "aquatim": {
+   "name": "Parc Lotusului",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 76,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "7",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,1",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  }
  },
  {
   "id": 10750578618,
@@ -858,7 +1149,8 @@
     "Oxidabilitate": "1,4",
     "Pesticide": "<0,1",
     "Turbiditate": "0,6"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -882,7 +1174,8 @@
     "Oxidabilitate": "1,7",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -905,7 +1198,8 @@
     "Oxidabilitate": "1,6",
     "Pesticide": "<0,1",
     "Turbiditate": "1,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -939,7 +1233,8 @@
     "Oxidabilitate": "1,0",
     "Pesticide": "<0,1",
     "Turbiditate": "0,6"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -962,7 +1257,8 @@
     "Oxidabilitate": "0,8",
     "Pesticide": "<0,1",
     "Turbiditate": "1,7"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -985,7 +1281,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,6"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1008,7 +1305,8 @@
     "Oxidabilitate": "1,4",
     "Pesticide": "<0,1",
     "Turbiditate": "0,7"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1032,7 +1330,8 @@
     "Oxidabilitate": "1,5",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1055,7 +1354,8 @@
     "Oxidabilitate": "1,5",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1081,7 +1381,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,4"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1113,7 +1414,8 @@
     "Oxidabilitate": "1,1",
     "Pesticide": "<0,1",
     "Turbiditate": "0,3"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1136,7 +1438,8 @@
     "Oxidabilitate": "1,5",
     "Pesticide": "<0,1",
     "Turbiditate": "0,3"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1166,7 +1469,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "1,0"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1189,7 +1493,8 @@
     "Oxidabilitate": "1,5",
     "Pesticide": "<0,1",
     "Turbiditate": "0,5"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1212,7 +1517,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,1"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1220,7 +1526,25 @@
   "lat": 45.7590256,
   "lon": 21.225163,
   "address": "Bulevardul Regele Mihai I",
-  "suburb": "Tipografilor"
+  "suburb": "Tipografilor",
+  "aquatim": {
+   "name": "Parc Botanic",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 133,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "21",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 11169462552,
@@ -1242,7 +1566,8 @@
     "Oxidabilitate": "1,6",
     "Pesticide": "<0,1",
     "Turbiditate": "0,5"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1272,7 +1597,8 @@
     "Oxidabilitate": "1,0",
     "Pesticide": "<0,1",
     "Turbiditate": "0,5"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1295,7 +1621,8 @@
     "Oxidabilitate": "1,3",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1317,7 +1644,25 @@
   "lat": 45.729155,
   "lon": 21.2274849,
   "address": "Strada Drubeta",
-  "suburb": "Șagului"
+  "suburb": "Șagului",
+  "aquatim": {
+   "name": "Mureș-Drubeta",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 24,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,6",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  }
  },
  {
   "id": 4223853696,
@@ -1339,7 +1684,8 @@
     "Oxidabilitate": "1,4",
     "Pesticide": "<0,1",
     "Turbiditate": "0,5"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1362,7 +1708,8 @@
     "Oxidabilitate": "1,0",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  },
  {
@@ -1370,7 +1717,25 @@
   "lat": 45.7302115,
   "lon": 21.209547,
   "address": "Strada Mureș",
-  "suburb": "Șagului"
+  "suburb": "Șagului",
+  "aquatim": {
+   "name": "Piața Doina",
+   "period": "ian–iun 2026",
+   "matchMethod": "geografic",
+   "matchDistanceM": 42,
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,1",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 1264085778,
@@ -1392,7 +1757,8 @@
     "Oxidabilitate": "1,2",
     "Pesticide": "<0,1",
     "Turbiditate": "0,2"
-   }
+   },
+   "matchMethod": "nume"
   }
  }
 ]

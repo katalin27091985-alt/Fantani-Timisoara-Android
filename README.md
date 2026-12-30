@@ -11,6 +11,13 @@ Google Maps/Waze și raportarea stării (funcționează / nu funcționează).
   sortare după distanță, buton „Cea mai apropiată”, detalii per fântână,
   rută externă, raportare stare salvată local, mod întunecat.
   Lista funcționează și offline; harta are nevoie de internet (tile-uri OSM).
+- ✅ **8 limbi**: română (implicită), engleză, germană, maghiară, franceză,
+  italiană, spaniolă și ucraineană — selector 🌐 în antet, alegerea se
+  salvează în `localStorage` (`fantani-lang`); la prima deschidere limba se
+  alege după `navigator.language` dacă e una dintre cele 8, altfel română.
+  Toate textele interfeței sunt traduse, inclusiv cei 10 parametri Aquatim,
+  etichetele tabelului de calitate și mesajele; numele proprii (străzi,
+  cartiere, locații Aquatim) rămân netraduse.
 - ✅ Date reale: **95 de fântâni** cu apă potabilă din Timișoara, extrase din
   OpenStreetMap la 30.12.2026 (`amenity=drinking_water` / `man_made=water_tap`),
   cu adrese aproximative (cea mai apropiată stradă) și cartier, obținute prin
@@ -40,14 +47,22 @@ sau pentru întreținere – verifică apa înainte de consum.
 Calitatea apei: [Aquatim – Fântâni publice forate Timișoara](https://aquatim.ro/informa%C8%9Bii-utile/calitatea-apei/f%C3%A2nt%C3%A2ni-publice-forate-timi%C8%99oara/),
 PDF semestrul I 2026 (`fpf-timisoara-2026-sem-i.pdf`); apa e analizată de
 DSP Timiș și Laboratorul Control Calitate Apă Aquatim. PDF-ul conține 95 de
-fântâni testate; 42 au fost potrivite prudent, după nume/adresă, cu fântânile
-din aplicație și afișează parametrii (bacterii coliforme, enterococi,
-E. coli, amoniu, duritate totală, nitrați, nitriți, oxidabilitate, pesticide,
-turbiditate) cu limite CMA și indicator conform/neconform. Rezultatele sunt
-semestriale, nu în timp real. Restul fântânilor afișează „Fără date Aquatim
-pentru această fântână”, cu link la pagina oficială.
+fântâni testate; **60 sunt potrivite** cu fântânile din aplicație: 42 după
+nume/adresă și 18 geografic (locația Aquatim geocodată prin Nominatim,
+potrivire acceptată doar la ≤150 m de o fântână fără date Aquatim, unică —
+a doua cea mai apropiată semnificativ mai departe — și fără conflicte;
+marcate în date cu `matchMethod: "geografic"` și în interfață cu nota
+„Potrivire aproximativă după locație”). Fântânile potrivite afișează
+parametrii (bacterii coliforme, enterococi, E. coli, amoniu, duritate
+totală, nitrați, nitriți, oxidabilitate, pesticide, turbiditate) cu limite
+CMA și indicator conform/neconform. Rezultatele sunt semestriale, nu în
+timp real. Restul de 35 de fântâni din aplicație afișează „Fără date
+Aquatim pentru această fântână”, cu link la pagina oficială; cele 35 de nume
+Aquatim rămase nepotrivite nu au trecut pragul prudent (locație negăsită în
+Nominatim, distanță >150 m sau potrivire ambiguă, ex. Ion Creangă,
+Electrotimiș, Parc Măslinului).
 
-Verificare neconformități (30 decembrie 2026): dintre cele 42 de fântâni cu
+Verificare neconformități (30 decembrie 2026): dintre cele 60 de fântâni cu
 date Aquatim integrate, **niciuna nu are vreun parametru în afara limitelor
 CMA** în raportul ian–iun 2026 (bacterii coliforme, enterococi și E. coli = 0
 peste tot; amoniu ≤0,10 mg/l față de CMA 0,50; duritate totală 7–21 °G față
@@ -56,7 +71,7 @@ oxidabilitate ≤1,7 mg O2/l față de 5; pesticide <0,1 µg/l față de 0,50;
 turbiditate ≤2,2 NTU față de maxim 5). Aplicația are filtrul „⚠ Neconforme
 Aquatim” și insigna „⚠ Neconformă Aquatim”, care se activează automat dacă un
 raport viitor aduce valori peste limite; deocamdată filtrul afișează mesajul
-că nu există fântâni neconforme dintre cele 42 verificate în aplicație.
+că nu există fântâni neconforme dintre cele verificate în aplicație.
 
 Actualizarea datelor: interogare Overpass pentru Timișoara
 (`amenity=drinking_water` + `man_made=water_tap`), reverse geocoding Nominatim
