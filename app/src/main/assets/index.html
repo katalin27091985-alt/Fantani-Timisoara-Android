@@ -151,8 +151,8 @@ footer a{color:var(--accent-dark)}
   <p class="addr" id="sheet-addr"></p>
   <dl class="meta" id="sheet-meta"></dl>
   <div class="actions">
-    <a class="a-route" id="sheet-route" href="#" target="_blank" rel="noopener">🧭 Rută cu Google Maps</a>
-    <a class="a-alt" id="sheet-waze" href="#" target="_blank" rel="noopener">Rută cu Waze</a>
+    <a class="a-route" id="sheet-route" href="#">🧭 Rută cu Google Maps</a>
+    <a class="a-alt" id="sheet-waze" href="#">Rută cu Waze</a>
     <div class="report" role="group" aria-label="Raportează starea fântânii">
       <button class="r-ok" id="rep-ok" type="button" aria-pressed="false">✔ Funcționează</button>
       <button class="r-bad" id="rep-bad" type="button" aria-pressed="false">✖ Nu funcționează</button>
@@ -199,6 +199,27 @@ function titleOf(f){ return f.name || ("Fântână" + (f.address ? " – "+f.add
 function addrOf(f){ return [f.address, f.suburb, "Timișoara"].filter(Boolean).join(", "); }
 function setStatus(msg){ $("#status").textContent = msg || ""; }
 
+
+/* ---------- stare persistentă (revenire din Google Maps/Waze) ----------
+   Fără target="_blank", linkurile de rută sunt deschise extern de
+   MainActivity (shouldOverrideUrlLoading) și pagina rămâne intactă.
+   Totuși, dacă Android reîncarcă pagina la revenire, restaurăm starea:
+   fântâna selectată cu detaliile deschise, „Arată toate”, căutarea,
+   filtrul și centrul/zoom-ul hărții. */
+const STATE_KEY="fantani-ui-state-v1";
+function saveState(){
+  try{
+    const st={ selectedId: state.selected?state.selected.id:null,
+      showAll: state.showAll, query: state.query, filter: state.filter,
+      center: state.map?[state.map.getCenter().lat,state.map.getCenter().lng]:null,
+      zoom: state.map?state.map.getZoom():null };
+    localStorage.setItem(STATE_KEY,JSON.stringify(st));
+  }catch(e){}
+}
+function loadState(){ try{ return JSON.parse(localStorage.getItem(STATE_KEY))||{}; }catch(e){ return {}; } }
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) saveState(); });
+window.addEventListener("pagehide",saveState);
+
 /* ---------- filtrare + listă ---------- */
 function visible(){
   const reports = loadReports(), q = norm(state.query);
@@ -244,9 +265,9 @@ function cardDetails(f,reports){
   return '<dl class="meta">'+metaRows(f,reports).map(x=>"<dt>"+esc(x[0])+"</dt><dd>"+esc(x[1])+"</dd>").join("")+"</dl>"+
     '<div class="card-actions">'+
     '<a class="a-route" href="https://www.google.com/maps/dir/?api=1&destination='+f.lat+","+f.lon+
-      '&travelmode=walking" target="_blank" rel="noopener">🧭 Rută Google Maps</a>'+
+      '&travelmode=walking">🧭 Rută Google Maps</a>'+
     '<a class="a-alt" href="https://waze.com/ul?ll='+f.lat+","+f.lon+
-      '&navigate=yes" target="_blank" rel="noopener">Rută Waze</a>'+
+      '&navigate=yes">Rută Waze</a>'+
     '<button class="r-ok" type="button" data-report="ok" aria-pressed="'+(r&&r.status==="ok"?"true":"false")+'">✔ Funcționează</button>'+
     '<button class="r-bad" type="button" data-report="bad" aria-pressed="'+(r&&r.status==="bad"?"true":"false")+'">✖ Nu funcționează</button>'+
     "</div>";
@@ -298,6 +319,7 @@ function initMap(){
   });
   if(cluster) map.addLayer(cluster);
   state.cluster=cluster;
+  map.on("moveend",saveState);
 }
 function syncMarkers(ids){
   if(!state.map) return;
@@ -331,7 +353,7 @@ function syncMarkers(ids){
 /* ---------- detalii ---------- */
 function select(id,pan){
   const f=FOUNTAINS.find(x=>x.id===id); if(!f) return;
-  state.selected=f;
+  state.selected=f; saveState();
   const reports=loadReports(), r=reports[f.id];
   $("#sheet-title").textContent="💧 "+titleOf(f);
   $("#sheet-addr").textContent=addrOf(f);
@@ -347,7 +369,8 @@ function select(id,pan){
   if(pan && state.map){ state.map.setView([f.lat,f.lon],Math.max(state.map.getZoom(),16));
     window.scrollTo({top:0,behavior:"smooth"}); }
 }
-function closeSheet(){ const s=$("#sheet"); s.classList.remove("open"); s.setAttribute("aria-hidden","true"); }
+function closeSheet(){ const s=$("#sheet"); s.classList.remove("open"); s.setAttribute("aria-hidden","true");
+  state.selected=null; saveState(); }
 $("#sheet-close").addEventListener("click",closeSheet);
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
 [["#rep-ok","ok"],["#rep-bad","bad"]].forEach(([sel,st])=>{
@@ -384,7 +407,7 @@ $("#nearest").addEventListener("click",()=>{
 
 /* ---------- arată toate fântânile ---------- */
 function setShowAll(on){
-  state.showAll=on;
+  state.showAll=on; saveState();
   const b=$("#show-all");
   b.setAttribute("aria-pressed",on?"true":"false");
   b.textContent=on ? "🗺️ Toate fântânile sunt afișate — apasă pentru vederea normală"
@@ -405,12 +428,12 @@ $("#show-all").addEventListener("click",()=>setShowAll(!state.showAll));
 
 /* ---------- căutare, filtre, temă ---------- */
 let deb; $("#search").addEventListener("input",e=>{
-  clearTimeout(deb); deb=setTimeout(()=>{ state.query=e.target.value.trim(); if(state.showAll) setShowAll(false); else render(); },160);
+  clearTimeout(deb); deb=setTimeout(()=>{ state.query=e.target.value.trim(); saveState(); if(state.showAll) setShowAll(false); else render(); },160);
 });
 [["#f-all","all"],["#f-free","free"],["#f-bottle","bottle"],["#f-ok","ok"]].forEach(([sel,val])=>{
   $(sel).addEventListener("click",()=>{
     if(state.showAll) setShowAll(false);
-    state.filter=val;
+    state.filter=val; saveState();
     document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
     $(sel).setAttribute("aria-pressed","true"); render();
   });
@@ -429,6 +452,19 @@ $("#theme").addEventListener("click",()=>applyTheme(!document.body.classList.con
 
 initMap();
 render();
+
+/* Restaurare stare la pornire/revenire din aplicația de hărți */
+(function restore(){
+  const st=loadState();
+  if(st.query){ state.query=st.query; $("#search").value=st.query; }
+  if(st.filter && st.filter!=="all"){ state.filter=st.filter;
+    document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+    const chip=$("#f-"+st.filter); if(chip) chip.setAttribute("aria-pressed","true"); }
+  if(st.showAll){ setShowAll(true); }
+  else render();
+  if(state.map && st.center && st.zoom && !st.showAll) state.map.setView(st.center,st.zoom);
+  if(st.selectedId) select(st.selectedId,false);
+})();
 </script>
 </body>
 </html>

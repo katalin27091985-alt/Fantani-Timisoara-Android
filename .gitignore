@@ -13,3 +13,6 @@ keystore.properties
 
 # Sistem
 .DS_Store
+
+# Exceptie: keystore-ul DEBUG de test e in repository (semnatura consistenta)
+!debug.keystore

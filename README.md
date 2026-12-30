@@ -61,3 +61,14 @@ Necesită JDK 17 și Gradle 8.13 (sau Android Studio):
 gradle assembleDebug      # APK de test
 gradle bundleRelease      # AAB (semnat doar cu variabilele din docs/SIGNING.md)
 ```
+
+## Semnare debug (test)
+
+APK-ul de test e semnat mereu cu același keystore debug (PKCS12, alias
+`androiddebugkey`, parole standard „android”), încorporat base64 în
+`app/build.gradle` și scris la build în `debug.keystore`. Astfel semnătura
+e identică la fiecare compilare și actualizările se instalează peste
+versiunea existentă. **Acest keystore e DOAR pentru debug/test, niciodată
+pentru Play Store** – publicarea folosește upload key-ul separat, din
+secrete (vezi `docs/SIGNING.md`). Trecerea de la o versiune semnată cu alt
+keystore cere dezinstalarea o singură dată a versiunii vechi.
