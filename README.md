@@ -9,7 +9,7 @@ Google Maps/Waze și raportarea stării (funcționează / nu funcționează).
 - ✅ Aplicația completă este în `app/src/main/assets/index.html` (autonomă,
   ~31 KB): hartă Leaflet + OpenStreetMap cu clustering, listă căutabilă,
   sortare după distanță, buton „Cea mai apropiată”, detalii per fântână,
-  rută externă, raportare stare salvată local, mod întunecat.
+  rută externă, raportare stare locală + comunitară (Firebase anonim), mod întunecat.
   Lista funcționează și offline; harta are nevoie de internet (tile-uri OSM).
 - ✅ **8 limbi**: română (implicită), engleză, germană, maghiară, franceză,
   italiană, spaniolă și ucraineană — selector 🌐 în antet, alegerea se
@@ -29,10 +29,12 @@ Google Maps/Waze și raportarea stării (funcționează / nu funcționează).
   + AAB release la fiecare push pe `main`. AAB-ul iese **semnat** doar dacă
   secretele de semnare sunt setate (vezi `docs/SIGNING.md`); altfel nesemnat,
   doar pentru verificare.
-- ⏳ **Sincronizarea comunitară a raportărilor nu e încă activă**: raportările
-  se salvează local (`localStorage`). Arhitectura e pregătită în cod
-  (comentariu în `index.html`); pasul următor e un backend simplu
-  (Firebase Firestore sau Supabase) – vezi `docs/SINCRONIZARE.md`.
+- ✅ **Sincronizarea comunitară a raportărilor e activă** (Firebase,
+  proiect `fantani-timisoara-161a8`): autentificare anonimă, fără conturi
+  și fără date personale; raportările sunt văzute de toți utilizatorii,
+  cu stare dominantă după majoritate (la egalitate decide cea mai recentă).
+  Offline, raportările rămân locale (`localStorage`) și se sincronizează
+  la următoarea pornire cu rețea. Detalii: `docs/SINCRONIZARE.md`.
 - ⏳ Publicarea în Google Play: vezi materialele pregătite (descrieri,
   politică de confidențialitate, Data Safety, checklist) și `docs/SIGNING.md`.
 
