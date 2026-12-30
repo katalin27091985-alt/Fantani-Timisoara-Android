@@ -1,14 +1,63 @@
-# Fântâni Timișoara – Android
+# Fântâni Timișoara 💧
 
-Aplicație Android bazată pe WebView, cu interfață locală HTML.
+Aplicație Android care arată fântânile cu apă potabilă din Timișoara pe hartă,
+cu căutare după stradă/cartier, fântâna cea mai apropiată, rută prin
+Google Maps/Waze și raportarea stării (funcționează / nu funcționează).
 
-## Stare actuală
-- Proiectul Android și fluxul GitHub Actions pentru APK debug există.
-- Fluxul de compilare a reușit anterior pentru versiunea de bază.
-- Codul nativ Android a fost actualizat pentru a cere permisiunea de localizare numai când pagina solicită geolocația și pentru a returna corect rezultatul către WebView.
-- **Atenție:** pagina HTML originală cu harta și cele 98 de fântâni nu este încă integrată în repository; fișierul curent este provizoriu.
-- Firebase/Firestore nu este configurat. Sincronizarea comunitară între utilizatori nu este activă.
-- APK-ul anterior este doar o versiune tehnică de test și nu trebuie considerat aplicația finală.
+## Starea actuală (30 decembrie 2026)
 
-## Compilare
-În fila Actions, workflow-ul „Build APK” generează un APK debug și îl publică drept artefact.
+- ✅ Aplicația completă este în `app/src/main/assets/index.html` (autonomă,
+  ~31 KB): hartă Leaflet + OpenStreetMap cu clustering, listă căutabilă,
+  sortare după distanță, buton „Cea mai apropiată”, detalii per fântână,
+  rută externă, raportare stare salvată local, mod întunecat.
+  Lista funcționează și offline; harta are nevoie de internet (tile-uri OSM).
+- ✅ Date reale: **95 de fântâni** cu apă potabilă din Timișoara, extrase din
+  OpenStreetMap la 30.12.2026 (`amenity=drinking_water` / `man_made=water_tap`),
+  cu adrese aproximative (cea mai apropiată stradă) și cartier, obținute prin
+  Nominatim. Copia datelor: `docs/fantani-date.json`.
+- ✅ Înveliș Android WebView (`ro.timisoara.fantani`), permisiune de locație
+  cerută doar la utilizare, pictogramă adaptivă, `targetSdk 36`
+  (cerința Google Play din 31 august 2026), `minSdk 23`, versiune 1.0.0 (2).
+- ✅ GitHub Actions (`.github/workflows/android.yml`) construiește APK debug
+  + AAB release la fiecare push pe `main`. AAB-ul iese **semnat** doar dacă
+  secretele de semnare sunt setate (vezi `docs/SIGNING.md`); altfel nesemnat,
+  doar pentru verificare.
+- ⏳ **Sincronizarea comunitară a raportărilor nu e încă activă**: raportările
+  se salvează local (`localStorage`). Arhitectura e pregătită în cod
+  (comentariu în `index.html`); pasul următor e un backend simplu
+  (Firebase Firestore sau Supabase) – vezi `docs/SINCRONIZARE.md`.
+- ⏳ Publicarea în Google Play: vezi materialele pregătite (descrieri,
+  politică de confidențialitate, Data Safety, checklist) și `docs/SIGNING.md`.
+
+## Date și licență
+
+Datele despre fântâni: © contribuitorii
+[OpenStreetMap](https://www.openstreetmap.org/copyright), licența
+[ODbL](https://opendatacommons.org/licenses/odbl/). Atribuirea apare și în
+aplicație. Adresele sunt aproximative; unele fântâni pot fi închise sezonier
+sau pentru întreținere – verifică apa înainte de consum.
+
+Actualizarea datelor: interogare Overpass pentru Timișoara
+(`amenity=drinking_water` + `man_made=water_tap`), reverse geocoding Nominatim
+(max. 1 cerere/secundă), apoi înlocuirea tabloului `FOUNTAINS` din
+`index.html` și a copiei `docs/fantani-date.json`.
+
+## Structură
+
+```
+app/src/main/assets/index.html        aplicația web (date incluse)
+app/src/main/java/ro/timisoara/fantani/MainActivity.java
+app/src/main/res/                     pictogramă adaptivă, temă, șiruri
+app/build.gradle                      compileSdk/targetSdk 36, semnare din env
+.github/workflows/android.yml         build APK debug + AAB release
+docs/                                 semnare, sincronizare, date
+```
+
+## Build local
+
+Necesită JDK 17 și Gradle 8.13 (sau Android Studio):
+
+```bash
+gradle assembleDebug      # APK de test
+gradle bundleRelease      # AAB (semnat doar cu variabilele din docs/SIGNING.md)
+```

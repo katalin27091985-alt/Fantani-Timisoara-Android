@@ -1,0 +1,15 @@
+# Build
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+# Semnare – NICIODATA in repository
+*.jks
+*.keystore
+keystore.properties
+
+# Sistem
+.DS_Store

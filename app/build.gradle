@@ -1,13 +1,67 @@
-plugins { id 'com.android.application' }
+plugins {
+    id 'com.android.application'
+}
+
+// Semnarea release: keystore-ul NU se comite in repository.
+// In CI, workflow-ul decodeaza keystore-ul din secretul GitHub
+// ANDROID_KEYSTORE_BASE64 si foloseste variabilele de mediu de mai jos.
+// Local, poti seta aceleasi variabile de mediu sau semna manual cu apksigner.
+// Vezi docs/SIGNING.md.
+def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+def hasSigning = keystorePath && file(keystorePath).exists()
 
 android {
     namespace 'ro.timisoara.fantani'
-    compileSdk 35
+    compileSdk 36
+
     defaultConfig {
-        applicationId 'ro.timisoara.fantani'
-        minSdk 23
-        targetSdk 35
-        versionCode 1
-        versionName '1.0.0'
+        applicationId "ro.timisoara.fantani"
+        minSdk 26
+        targetSdk 36
+        versionCode 2
+        versionName "1.0.0"
     }
+
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (hasSigning) {
+                signingConfig signingConfigs.release
+            }
+            // Fara keystore, bundleRelease produce un AAB nesemnat,
+            // util doar pentru verificare; Play Store cere AAB semnat
+            // (Play App Signing: incarci AAB semnat cu upload key).
+        }
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+}
+
+dependencies {
+    // Fara dependente externe: doar Android SDK (WebView).
 }

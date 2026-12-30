@@ -1,1 +1,358 @@
-<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fântâni Timișoara</title><style>body{font:16px system-ui;margin:0;background:#f3f7fb;color:#123}header{background:#1565c0;color:white;padding:22px;font-size:23px;font-weight:700}main{padding:18px}section{background:white;border-radius:14px;padding:18px;box-shadow:0 2px 12px #0001}p{line-height:1.5}</style></head><body><header>💧 Fântâni Timișoara</header><main><section><h2>Aplicația este în pregătire</h2><p>În această etapă este încărcat scheletul Android. Interfața originală cu harta și cele 98 de fântâni trebuie integrată înainte de testarea funcțională.</p><p>Sincronizarea comunitară prin Firebase nu este încă activată.</p></section></main></body></html>
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fântâni Timișoara – apă potabilă</title>
+<meta name="description" content="Hartă cu fântânile cu apă potabilă din Timișoara: găsește cea mai apropiată fântână, caută după stradă sau cartier și raportează starea ei.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<style>
+:root{
+  --bg:#f4f8fb; --surface:#ffffff; --text:#10222e; --muted:#5a7182;
+  --accent:#0277bd; --accent-dark:#01579b; --ok:#2e7d32; --bad:#c62828;
+  --border:#d7e3ec; --chip:#e3f2fd; --shadow:0 2px 10px rgba(16,34,46,.15);
+}
+body.dark{
+  --bg:#0d1b24; --surface:#16262f; --text:#e6f1f7; --muted:#9db4c2;
+  --accent:#29b6f6; --accent-dark:#4fc3f7; --ok:#66bb6a; --bad:#ef5350;
+  --border:#27414f; --chip:#1d3947; --shadow:0 2px 10px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:1200;background:var(--accent-dark);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+body.dark header{background:#0a2e42}
+header h1{font-size:19px;margin:0;flex:1;line-height:1.2}
+header .sub{font-size:12px;opacity:.9;font-weight:400;display:block}
+.icon-btn{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;
+  min-width:42px;height:42px;font-size:19px;cursor:pointer;padding:0 10px}
+.icon-btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffca28;outline-offset:2px}
+.toolbar{position:sticky;top:0;z-index:1100;background:var(--surface);
+  border-bottom:1px solid var(--border);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.search-row{display:flex;gap:8px}
+#search{flex:1;font-size:16px;padding:11px 12px;border:1px solid var(--border);
+  border-radius:12px;background:var(--bg);color:var(--text);min-width:0}
+.btn{border:0;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:600;cursor:pointer;
+  background:var(--accent);color:#fff;white-space:nowrap}
+body.dark .btn{color:#06222f}
+.btn.secondary{background:var(--chip);color:var(--accent-dark)}
+.btn:active{transform:scale(.98)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:1px solid var(--border);background:var(--bg);color:var(--text);
+  border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+body.dark .chip[aria-pressed="true"]{color:#06222f}
+#status{font-size:13px;color:var(--muted);min-height:16px}
+#map{height:46vh;min-height:300px;width:100%;background:#cfe3ee;position:relative}
+#map-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  text-align:center;padding:24px;color:var(--muted);background:var(--surface);font-size:15px}
+main{padding:10px 12px calc(20px + env(safe-area-inset-bottom))}
+.count{font-size:13px;color:var(--muted);margin:4px 2px 10px}
+ul#list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:13px 14px;box-shadow:var(--shadow);cursor:pointer}
+.card h2{font-size:16px;margin:0 0 3px;display:flex;gap:8px;align-items:baseline}
+.card .dist{margin-left:auto;font-size:14px;color:var(--accent-dark);font-weight:700;white-space:nowrap}
+.card .addr{font-size:14px;color:var(--muted);margin:0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{font-size:12px;background:var(--chip);color:var(--accent-dark);border-radius:999px;padding:3px 9px}
+.badge.ok{background:#e8f5e9;color:var(--ok)} .badge.bad{background:#ffebee;color:var(--bad)}
+body.dark .badge.ok{background:#17301b} body.dark .badge.bad{background:#3a1a1a}
+.empty{text-align:center;color:var(--muted);padding:34px 16px;font-size:15px}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:1300;background:var(--surface);
+  border-radius:20px 20px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.3);
+  padding:16px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(110%);
+  transition:transform .25s ease;max-height:82vh;overflow:auto}
+#sheet.open{transform:translateY(0)}
+#sheet h2{margin:0 34px 4px 0;font-size:19px}
+#sheet .addr{color:var(--muted);margin:0 0 10px;font-size:15px}
+#sheet-close{position:absolute;top:12px;right:12px;background:var(--chip);color:var(--text);
+  border:0;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px;margin:10px 0}
+.meta dt{color:var(--muted)} .meta dd{margin:0}
+.actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.actions a,.actions button{display:block;text-align:center;text-decoration:none;border-radius:12px;
+  padding:13px;font-size:16px;font-weight:600;border:0;cursor:pointer}
+.a-route{background:var(--accent);color:#fff} body.dark .a-route{color:#06222f}
+.a-alt{background:var(--chip);color:var(--accent-dark)}
+.report{display:flex;gap:9px;margin-top:4px}
+.report button{flex:1}
+.r-ok{background:#e8f5e9;color:var(--ok)} .r-bad{background:#ffebee;color:var(--bad)}
+body.dark .r-ok{background:#17301b} body.dark .r-bad{background:#3a1a1a}
+.report button[aria-pressed="true"]{outline:3px solid currentColor;outline-offset:-3px}
+.note{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45}
+footer{padding:6px 16px calc(24px + env(safe-area-inset-bottom));font-size:12.5px;
+  color:var(--muted);line-height:1.55}
+footer a{color:var(--accent-dark)}
+.leaflet-popup-content{font-size:14px;line-height:1.45}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:760px){ #map{height:56vh} main,footer{max-width:820px;margin:0 auto}
+  #sheet{left:auto;right:22px;bottom:22px;width:400px;border-radius:20px} }
+@media (prefers-reduced-motion:reduce){ #sheet{transition:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1>💧 Fântâni Timișoara<span class="sub">Apă potabilă gratuită, aproape de tine</span></h1>
+  <button class="icon-btn" id="theme" type="button" aria-label="Comută modul întunecat">🌙</button>
+</header>
+
+<div class="toolbar">
+  <div class="search-row">
+    <label class="sr-only" for="search">Caută după stradă, cartier sau nume</label>
+    <input id="search" type="search" inputmode="search" autocomplete="off"
+      placeholder="Caută stradă, cartier sau nume…">
+    <button class="btn" id="nearest" type="button">📍 Cea mai apropiată</button>
+  </div>
+  <div class="chips" role="group" aria-label="Filtre">
+    <button class="chip" id="f-all" type="button" aria-pressed="true">Toate</button>
+    <button class="chip" id="f-free" type="button" aria-pressed="false">Gratuite</button>
+    <button class="chip" id="f-bottle" type="button" aria-pressed="false">Umplere sticlă</button>
+    <button class="chip" id="f-ok" type="button" aria-pressed="false">Raportate funcționale</button>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+</div>
+
+<div id="map" aria-label="Harta fântânilor din Timișoara">
+  <div id="map-fallback">Harta nu s-a putut încărca (probabil ești offline).<br>
+  Lista de mai jos funcționează în continuare.</div>
+</div>
+
+<main>
+  <p class="count" id="count"></p>
+  <ul id="list"></ul>
+  <div class="empty" id="empty" hidden>Nicio fântână nu corespunde căutării.<br>Încearcă alt nume de stradă sau cartier.</div>
+</main>
+
+<footer>
+  Date despre fântâni: © contribuitorii <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>,
+  disponibile sub licența <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>.
+  Adresele sunt aproximative (cea mai apropiată stradă). Starea raportată de tine se salvează
+  doar pe acest dispozitiv. Verifică întotdeauna apa înainte de consum; unele fântâni pot fi
+  închise sezonier sau pentru întreținere.
+</footer>
+
+<section id="sheet" aria-hidden="true" aria-labelledby="sheet-title">
+  <button id="sheet-close" type="button" aria-label="Închide detaliile">✕</button>
+  <h2 id="sheet-title"></h2>
+  <p class="addr" id="sheet-addr"></p>
+  <dl class="meta" id="sheet-meta"></dl>
+  <div class="actions">
+    <a class="a-route" id="sheet-route" href="#" target="_blank" rel="noopener">🧭 Rută cu Google Maps</a>
+    <a class="a-alt" id="sheet-waze" href="#" target="_blank" rel="noopener">Rută cu Waze</a>
+    <div class="report" role="group" aria-label="Raportează starea fântânii">
+      <button class="r-ok" id="rep-ok" type="button" aria-pressed="false">✔ Funcționează</button>
+      <button class="r-bad" id="rep-bad" type="button" aria-pressed="false">✖ Nu funcționează</button>
+    </div>
+  </div>
+  <p class="note" id="sheet-note"></p>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+"use strict";
+/* Date: OpenStreetMap (ODbL), extrase 30.12.2026. Adrese: Nominatim, aproximative. */
+const FOUNTAINS = [{"id":9857979428,"lat":45.7724454,"lon":21.219551,"address":"Strada Dej","suburb":"Aradului"},{"id":1309947387,"lat":45.7732566,"lon":21.2245906,"address":"Strada Giorgio Ostrogovich","suburb":"Aradului"},{"id":380526512,"lat":45.7745352,"lon":21.2212166,"address":"Strada Liege","suburb":"Aradului","checkDate":"2023-01-15"},{"id":14481241808,"lat":45.7861283,"lon":21.225642,"address":"Strada Aurora nr. 8","suburb":"Aradului Vest","checkDate":"2026-12-11"},{"id":12216661552,"lat":45.7536887,"lon":21.2322807,"address":"Bulevardul Ion C. Brătianu","suburb":"Bastion","fee":"no","bottle":"no","openingHours":"24/7"},{"id":13208430436,"lat":45.7522968,"lon":21.2362379,"address":"Strada Cezar","suburb":"Bastion"},{"id":13208436856,"lat":45.751958,"lon":21.2363503,"address":"Strada Cezar","suburb":"Bastion"},{"id":4637342248,"lat":45.7533731,"lon":21.2380191,"address":"Strada Martir Leontina Bînciu","suburb":"Bastion","fee":"no","bottle":"no","openingHours":"24/7"},{"id":3512266673,"lat":45.7571161,"lon":21.2143752,"address":"Calea Bogdăneștilor","suburb":"Blașcovici","checkDate":"2025-05-10"},{"id":12962270272,"lat":45.7522073,"lon":21.190454,"address":"Strada Adam Müller Guttenbrunn","suburb":"Blașcovici"},{"id":12983445164,"lat":45.7549849,"lon":21.200913,"address":"Strada Lisabona","suburb":"Blașcovici"},{"id":3512278998,"lat":45.7512873,"lon":21.2216301,"address":"Bulevardul 16 Decembrie 1989","suburb":"Cetate","checkDate":"2022-05-29"},{"id":13208470154,"lat":45.7533532,"lon":21.2308512,"address":"Bulevardul Ion C. Brătianu","suburb":"Cetate"},{"id":12487083968,"lat":45.7489828,"lon":21.2249613,"address":"Bulevardul Regele Ferdinand I","suburb":"Cetate"},{"id":3512275402,"lat":45.7579145,"lon":21.2295222,"address":"Piața Unirii","suburb":"Cetate","fee":"no"},{"id":7284237357,"lat":45.750347,"lon":21.2315237,"address":"Strada Academician Alexandru Borza","suburb":"Cetate"},{"id":3512275401,"lat":45.7548963,"lon":21.2268822,"address":"Strada Alba Iulia","suburb":"Cetate","fee":"no","bottle":"yes","seasonal":"no","openingHours":"24/7","checkDate":"2023-05-22"},{"id":13238901844,"lat":45.753898,"lon":21.229048,"address":"Strada Carol Telbisz","suburb":"Cetate"},{"id":3512274792,"lat":45.7564465,"lon":21.2244234,"address":"Strada Coriolan Brediceanu","suburb":"Cetate"},{"id":13198001912,"lat":45.7300607,"lon":21.2647133,"address":"Calea Buziașului","suburb":"Ciarda Roșie","fee":"no","bottle":"yes"},{"id":4191244794,"lat":45.7314859,"lon":21.2605144,"address":"Intrarea Saturn","suburb":"Ciarda Roșie"},{"id":5169054495,"lat":45.7319712,"lon":21.2605323,"name":"AquaStrop","address":"Strada Electronicii","suburb":"Ciarda Roșie","fee":"no","bottle":"yes","operator":"AquaStrop"},{"id":9504683429,"lat":45.7261698,"lon":21.2678402,"address":"Strada Nicolae Cocea","suburb":"Ciarda Roșie","fee":"no","bottle":"yes","seasonal":"no","openingHours":"24/7"},{"id":3512253465,"lat":45.764768,"lon":21.2230472,"address":"Strada Brândușei","suburb":"Circumvalațiunii"},{"id":4637342312,"lat":45.761697,"lon":21.2136432,"address":"Strada Gheorghe Lazăr","suburb":"Circumvalațiunii","checkDate":"2023-12-27"},{"id":387463612,"lat":45.7645909,"lon":21.2175474,"address":"Strada Teiului","suburb":"Circumvalațiunii","checkDate":"2022-02-12"},{"id":1673836106,"lat":45.7458712,"lon":21.2411069,"address":"Aleea F.C. Ripensia","suburb":"Complex Studențesc"},{"id":1674041289,"lat":45.7499889,"lon":21.2446869,"address":"Strada Mehadia","suburb":"Complex Studențesc","checkDate":"2023-08-31"},{"id":3058729527,"lat":45.7605638,"lon":21.2654273,"address":"Strada Frédéric Mistral","suburb":"Crișan"},{"id":10536981167,"lat":45.7772842,"lon":21.2655307,"address":"Strada Avram Imbroane nr. 31","suburb":"Cvartal UMT"},{"id":10992003001,"lat":45.7761501,"lon":21.2636492,"address":"Strada Dobrogea","suburb":"Cvartal UMT"},{"id":4558802385,"lat":45.7372342,"lon":21.2053575,"address":"Aleea Cetinei","suburb":"Dâmbovița"},{"id":13375685925,"lat":45.7327165,"lon":21.2003567,"address":"Strada Teatrului","suburb":"Dâmbovița"},{"id":4485254124,"lat":45.7459604,"lon":21.2266934,"address":"Bulevardul Mihai Viteazu","suburb":"Elisabetin"},{"id":7279717084,"lat":45.7467565,"lon":21.2278113,"address":"Bulevardul Vasile Pârvan","suburb":"Elisabetin"},{"id":7135689270,"lat":45.7465032,"lon":21.2165015,"address":"Piața Alexandru Mocioni","suburb":"Elisabetin","fee":"no"},{"id":5102262021,"lat":45.741503,"lon":21.2261885,"address":"Piața Nicolae Bălcescu","suburb":"Elisabetin","fee":"no","bottle":"yes"},{"id":12487083962,"lat":45.7487935,"lon":21.2235442,"address":"Splaiul Tudor Vladimirescu","suburb":"Elisabetin"},{"id":5832098285,"lat":45.7473203,"lon":21.2342785,"name":"Izvor biserică","address":"Strada Béla Bartók","suburb":"Elisabetin","fee":"no"},{"id":4487513650,"lat":45.7394367,"lon":21.2323239,"address":"Strada Cozia","suburb":"Elisabetin","fee":"no","bottle":"yes","openingHours":"24/7","operator":"Aquatim SA"},{"id":4575038573,"lat":45.7420556,"lon":21.2318592,"address":"Strada Doctor Aurel Cândea","suburb":"Elisabetin","fee":"no","bottle":"yes","operator":"Aquatim SA"},{"id":5832072087,"lat":45.7465874,"lon":21.2310838,"address":"Strada Plautius Andronescu","suburb":"Elisabetin"},{"id":4727239785,"lat":45.7453397,"lon":21.2289065,"address":"Strada Traian Lalescu","suburb":"Elisabetin"},{"id":5832071290,"lat":45.7469502,"lon":21.2295656,"address":"Strada Traian Lalescu","suburb":"Elisabetin"},{"id":7858982068,"lat":45.7556483,"lon":21.2424815,"address":"Bulevardul 3 August 1919","suburb":"Fabric"},{"id":3544038595,"lat":45.7578231,"lon":21.2504299,"address":"Piața Traian","suburb":"Fabric","checkDate":"2023-08-19"},{"id":11135947134,"lat":45.7586218,"lon":21.2466708,"address":"Strada Abrud","suburb":"Fabric"},{"id":11522326742,"lat":45.7266727,"lon":21.2134395,"address":"Strada Gavril Musicescu","suburb":"Fratelia","fee":"no","bottle":"yes","seasonal":"spring;summer;autumn","openingHours":"24/7"},{"id":11816949691,"lat":45.725406,"lon":21.2092271,"address":"Strada Herculane","suburb":"Fratelia"},{"id":13276038682,"lat":45.7279825,"lon":21.1814374,"address":"Strada Mircea Hoinic","suburb":"Freidorf"},{"id":13276092565,"lat":45.725855,"lon":21.1783013,"address":"Strada Podgoriei","suburb":"Freidorf"},{"id":13276179948,"lat":45.720942,"lon":21.1584154,"address":"Strada Polonă","suburb":"Freidorf"},{"id":11139122970,"lat":45.7637883,"lon":21.2812163,"address":"Calea Ghirodei","suburb":"Ghiroda Nouă"},{"id":4777249223,"lat":45.7599349,"lon":21.2770484,"address":"Strada Ismail","suburb":"Ghiroda Nouă"},{"id":4483632510,"lat":45.7333481,"lon":21.2319865,"address":"Piața Aron Cotruș","suburb":"Girocului"},{"id":10124095117,"lat":45.733468,"lon":21.234155,"address":"Strada Cosminului","suburb":"Girocului"},{"id":14263982473,"lat":45.729478,"lon":21.234506,"address":"Strada Măgura","suburb":"Girocului"},{"id":13433222989,"lat":45.7388935,"lon":21.1967227,"address":"Bulevardul Dâmbovița","suburb":"Iosefin"},{"id":3628507514,"lat":45.7492114,"lon":21.2088369,"address":"Bulevardul General Ion Dragalina","suburb":"Iosefin"},{"id":3512278907,"lat":45.748818,"lon":21.1996545,"address":"Strada Gheorghe Barițiu","suburb":"Iosefin"},{"id":13989301407,"lat":45.7508029,"lon":21.2069725,"address":"Strada Gării nr. 2","suburb":"Iosefin"},{"id":3512278976,"lat":45.740434,"lon":21.2075726,"address":"Strada Platanilor","suburb":"Iosefin"},{"id":1670810379,"lat":45.7795536,"lon":21.2372644,"address":"Strada Ion Ionescu de la Brad","suburb":"Lipovei","checkDate":"2026-11-12"},{"id":9859114780,"lat":45.7720872,"lon":21.2376089,"address":"Strada Martir Ioan Mariuțac","suburb":"Lipovei"},{"id":5169071841,"lat":45.7776435,"lon":21.234865,"name":"AquaStrop","address":"Strada Silistra","suburb":"Lipovei"},{"id":10750578618,"lat":45.7742863,"lon":21.2455282,"address":"Strada Silistra","suburb":"Lipovei"},{"id":10750920189,"lat":45.7647079,"lon":21.205468,"address":"Piața Avram Iancu","suburb":"Mehala","fee":"no"},{"id":11834062829,"lat":45.7590592,"lon":21.2035687,"address":"Strada Macilor","suburb":"Mehala"},{"id":14075509305,"lat":45.7606379,"lon":21.2066544,"address":"Strada Martir Petru Domășneanu","suburb":"Mehala"},{"id":7280163267,"lat":45.7406608,"lon":21.2394072,"address":"Strada Arieș","suburb":"Olimpia-Stadion","fee":"no","bottle":"yes","seasonal":"spring;summer;autumn","openingHours":"24/7"},{"id":13686778440,"lat":45.750151,"lon":21.2804234,"address":"Strada Tata Oancea","suburb":"Plopi"},{"id":13198064326,"lat":45.7538664,"lon":21.2567567,"address":"Strada Lunei","suburb":"Prințul Turcesc - Lunei"},{"id":2247695514,"lat":45.7525889,"lon":21.252636,"address":"Strada Soarelui","suburb":"Prințul Turcesc - Lunei"},{"id":12314277977,"lat":45.7630325,"lon":21.1894174,"address":"Strada Mircea cel Bătrân","suburb":"Ronaț","operator":"Aquatim"},{"id":12962279850,"lat":45.7551495,"lon":21.1885788,"address":"Strada Tacit","suburb":"Ronaț"},{"id":7476741256,"lat":45.7333399,"lon":21.2511696,"address":"Aleea Eugen Nagy","suburb":"Soarelui","fee":"no","bottle":"yes","operator":"AquaStrop"},{"id":6989287965,"lat":45.7376043,"lon":21.2411357,"address":"Strada Doctor Ioan Mureșan","suburb":"Soarelui","fee":"yes","operator":"AquaStrop"},{"id":2122496581,"lat":45.7315091,"lon":21.241348,"address":"Strada Mareșal Constantin Prezan","suburb":"Soarelui"},{"id":4483632511,"lat":45.7354921,"lon":21.2395068,"address":"Strada Martir Marius Ciopec","suburb":"Soarelui"},{"id":2247695627,"lat":45.7613686,"lon":21.2597546,"address":"Strada Andrei Șaguna","suburb":"Telegrafului"},{"id":1643957599,"lat":45.7655916,"lon":21.2596391,"address":"Strada Lugojului","suburb":"Telegrafului"},{"id":1643956014,"lat":45.7676832,"lon":21.2544902,"address":"Strada Renașterii","suburb":"Telegrafului"},{"id":1639607504,"lat":45.7640344,"lon":21.2476505,"address":"Strada Telegrafului","suburb":"Telegrafului"},{"id":7223418471,"lat":45.7590256,"lon":21.225163,"address":"Bulevardul Regele Mihai I","suburb":"Tipografilor"},{"id":11169462552,"lat":45.7614755,"lon":21.2287107,"address":"Intrarea Doinei","suburb":"Tipografilor"},{"id":1639607479,"lat":45.7619237,"lon":21.2383486,"address":"Strada Martir Miroslav Todorov","suburb":"Tipografilor"},{"id":11135972403,"lat":45.7599261,"lon":21.2325047,"address":"Strada Popa Șapcă","suburb":"Tipografilor"},{"id":10223547332,"lat":45.769728,"lon":21.2160654,"address":"Strada Învățătorului","suburb":"Torontalului"},{"id":6822531215,"lat":45.7410752,"lon":21.2116497,"address":"Bulevardul 16 Decembrie 1989","suburb":"Șagului"},{"id":12115872600,"lat":45.7319864,"lon":21.2091239,"address":"Bulevardul Liviu Rebreanu","suburb":"Șagului"},{"id":13061718157,"lat":45.729155,"lon":21.2274849,"address":"Strada Drubeta","suburb":"Șagului"},{"id":4223853696,"lat":45.7358088,"lon":21.2125723,"address":"Strada Dumitru Kiriac","suburb":"Șagului"},{"id":6252132852,"lat":45.7285367,"lon":21.2096657,"address":"Strada Hărniciei","suburb":"Șagului"},{"id":13353117766,"lat":45.7302115,"lon":21.209547,"address":"Strada Mureș","suburb":"Șagului"},{"id":1264085778,"lat":45.7375101,"lon":21.2164458,"address":"Strada Russu Șirianu","suburb":"Șagului"}];
+const $ = s => document.querySelector(s);
+const state = { pos:null, filter:"all", query:"", selected:null, map:null, markers:new Map() };
+
+/* ---------- raportări locale (pregătit pentru sincronizare comunitară) ----------
+   Format: { "<osmId>": {status:"ok"|"bad", at:"ISO-8601", source:"local"} }
+   Pentru sincronizare ulterioară (ex. Firebase Firestore / Supabase):
+   - fiecare raportare se trimite ca document {fountainId, status, at} fără date personale;
+   - la pornire se descarcă agregatul (ultima stare + număr raportări) și se îmbină cu cel local;
+   - identitatea utilizatorului nu e necesară; se limitează abuzul pe server (rate-limit). */
+const REPORT_KEY = "fantani-reports-v1";
+function loadReports(){ try{ return JSON.parse(localStorage.getItem(REPORT_KEY)) || {}; }catch(e){ return {}; } }
+function saveReport(id,status){
+  const r = loadReports();
+  if(r[id] && r[id].status===status) delete r[id];
+  else r[id] = {status:status, at:new Date().toISOString(), source:"local"};
+  try{ localStorage.setItem(REPORT_KEY, JSON.stringify(r)); }catch(e){}
+  return r;
+}
+
+/* ---------- utilitare ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,
+  c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function haversine(a,b,c,d){ const R=6371000, t=Math.PI/180;
+  const x=Math.sin((c-a)*t/2)**2 + Math.cos(a*t)*Math.cos(c*t)*Math.sin((d-b)*t/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x)); }
+function fmtDist(m){ if(m==null) return "";
+  return m<1000 ? Math.round(m/10)*10+" m" : (m/1000).toFixed(m<10000?1:0).replace(".",",")+" km"; }
+function titleOf(f){ return f.name || ("Fântână" + (f.address ? " – "+f.address : f.suburb ? " – "+f.suburb : "")); }
+function addrOf(f){ return [f.address, f.suburb, "Timișoara"].filter(Boolean).join(", "); }
+function setStatus(msg){ $("#status").textContent = msg || ""; }
+
+/* ---------- filtrare + listă ---------- */
+function visible(){
+  const reports = loadReports(), q = norm(state.query);
+  let rows = FOUNTAINS.filter(f=>{
+    if(state.filter==="free" && f.fee!=="no") return false;
+    if(state.filter==="bottle" && f.bottle!=="yes") return false;
+    if(state.filter==="ok" && !(reports[f.id] && reports[f.id].status==="ok")) return false;
+    if(q && !norm([f.name,f.address,f.suburb].filter(Boolean).join(" ")).includes(q)) return false;
+    return true;
+  }).map(f=>({f, d: state.pos ? haversine(state.pos.lat,state.pos.lon,f.lat,f.lon) : null}));
+  rows.sort((a,b)=> state.pos ? a.d-b.d : titleOf(a.f).localeCompare(titleOf(b.f),"ro"));
+  return rows;
+}
+function badges(f,reports){
+  const b=[];
+  if(f.fee==="no") b.push('<span class="badge">Gratuit</span>');
+  if(f.fee==="yes") b.push('<span class="badge">Cu plată</span>');
+  if(f.bottle==="yes") b.push('<span class="badge">Umplere sticlă</span>');
+  if(f.seasonal==="yes") b.push('<span class="badge">Sezonieră</span>');
+  const r=reports[f.id];
+  if(r) b.push(r.status==="ok" ? '<span class="badge ok">✔ Raportată funcțională</span>'
+                               : '<span class="badge bad">✖ Raportată nefuncțională</span>');
+  return b.length ? '<div class="badges">'+b.join("")+'</div>' : "";
+}
+function render(){
+  const reports=loadReports(), rows=visible(), list=$("#list");
+  $("#count").textContent = rows.length+" din "+FOUNTAINS.length+" fântâni"+
+    (state.pos ? " · sortate după distanță" : " · activează locația pentru distanțe");
+  $("#empty").hidden = rows.length>0;
+  list.innerHTML = rows.map(({f,d})=>
+    '<li class="card" tabindex="0" role="button" data-id="'+f.id+'" aria-label="'+esc(titleOf(f))+'">'+
+    '<h2>💧 '+esc(titleOf(f))+(d!=null?'<span class="dist">'+fmtDist(d)+'</span>':'')+'</h2>'+
+    '<p class="addr">'+esc(addrOf(f))+'</p>'+badges(f,reports)+'</li>').join("");
+  list.querySelectorAll(".card").forEach(c=>{
+    const open=()=>select(+c.dataset.id,true);
+    c.addEventListener("click",open);
+    c.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); }});
+  });
+  syncMarkers(rows.map(r=>r.f.id));
+}
+
+/* ---------- hartă (Leaflet, cu fallback offline) ---------- */
+function initMap(){
+  if(typeof L==="undefined"){ $("#map-fallback").style.display="flex"; return; }
+  const map=L.map("map",{scrollWheelZoom:true}).setView([45.7565,21.2285],13);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  state.map=map;
+  const cluster = (typeof L.markerClusterGroup==="function")
+    ? L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:55}) : null;
+  FOUNTAINS.forEach(f=>{
+    const m=L.marker([f.lat,f.lon],{title:titleOf(f)});
+    m.bindPopup("<strong>💧 "+esc(titleOf(f))+"</strong><br>"+esc(addrOf(f))+
+      '<br><a href="#" data-open="'+f.id+'">Detalii și rută</a>');
+    m.on("popupopen",e=>{
+      const a=e.popup.getElement().querySelector("[data-open]");
+      if(a) a.addEventListener("click",ev=>{ ev.preventDefault(); select(f.id,false); });
+    });
+    state.markers.set(f.id,m);
+    if(cluster) cluster.addLayer(m); else m.addTo(map);
+  });
+  if(cluster) map.addLayer(cluster);
+  state.cluster=cluster;
+}
+function syncMarkers(ids){
+  if(!state.map) return;
+  const keep=new Set(ids);
+  state.markers.forEach((m,id)=>{
+    const on = state.cluster ? state.cluster.hasLayer(m) : state.map.hasLayer(m);
+    if(keep.has(id) && !on) (state.cluster||state.map).addLayer(m);
+    if(!keep.has(id) && on) (state.cluster||state.map).removeLayer(m);
+  });
+}
+
+/* ---------- detalii ---------- */
+function select(id,pan){
+  const f=FOUNTAINS.find(x=>x.id===id); if(!f) return;
+  state.selected=f;
+  const reports=loadReports(), r=reports[f.id];
+  $("#sheet-title").textContent="💧 "+titleOf(f);
+  $("#sheet-addr").textContent=addrOf(f);
+  const rows=[];
+  if(state.pos) rows.push(["Distanță",fmtDist(haversine(state.pos.lat,state.pos.lon,f.lat,f.lon))+" (în linie dreaptă)"]);
+  rows.push(["Coordonate",f.lat.toFixed(5)+", "+f.lon.toFixed(5)]);
+  if(f.fee) rows.push(["Cost",f.fee==="no"?"Gratuit":f.fee==="yes"?"Cu plată":f.fee]);
+  if(f.bottle==="yes") rows.push(["Umplere sticlă","Da"]);
+  if(f.openingHours) rows.push(["Program",f.openingHours]);
+  if(f.seasonal==="yes") rows.push(["Sezonieră","Da – poate fi închisă iarna"]);
+  if(f.operator) rows.push(["Operator",f.operator]);
+  if(f.checkDate) rows.push(["Verificată în OSM",f.checkDate]);
+  if(r) rows.push(["Raportarea ta",(r.status==="ok"?"Funcționează":"Nu funcționează")+
+        " · "+new Date(r.at).toLocaleDateString("ro-RO")]);
+  $("#sheet-meta").innerHTML=rows.map(x=>"<dt>"+esc(x[0])+"</dt><dd>"+esc(x[1])+"</dd>").join("");
+  $("#sheet-route").href="https://www.google.com/maps/dir/?api=1&destination="+f.lat+","+f.lon+"&travelmode=walking";
+  $("#sheet-waze").href="https://waze.com/ul?ll="+f.lat+","+f.lon+"&navigate=yes";
+  $("#rep-ok").setAttribute("aria-pressed", r&&r.status==="ok" ? "true":"false");
+  $("#rep-bad").setAttribute("aria-pressed", r&&r.status==="bad" ? "true":"false");
+  $("#sheet-note").textContent="Raportarea se salvează doar pe acest dispozitiv. "+
+    "Apasă din nou același buton ca să o ștergi.";
+  const sheet=$("#sheet"); sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false");
+  if(pan && state.map){ state.map.setView([f.lat,f.lon],Math.max(state.map.getZoom(),16));
+    window.scrollTo({top:0,behavior:"smooth"}); }
+}
+function closeSheet(){ const s=$("#sheet"); s.classList.remove("open"); s.setAttribute("aria-hidden","true"); }
+$("#sheet-close").addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
+[["#rep-ok","ok"],["#rep-bad","bad"]].forEach(([sel,st])=>{
+  $(sel).addEventListener("click",()=>{
+    if(!state.selected) return;
+    saveReport(state.selected.id,st); render(); select(state.selected.id,false);
+  });
+});
+
+/* ---------- locație ---------- */
+function locate(cb){
+  if(!navigator.geolocation){ setStatus("Locația nu e disponibilă pe acest dispozitiv."); return; }
+  setStatus("Se caută locația…");
+  navigator.geolocation.getCurrentPosition(p=>{
+    state.pos={lat:p.coords.latitude,lon:p.coords.longitude};
+    setStatus("Locație găsită. Fântânile sunt sortate după distanță.");
+    if(state.map){
+      if(state.me) state.me.setLatLng([state.pos.lat,state.pos.lon]);
+      else state.me=L.circleMarker([state.pos.lat,state.pos.lon],
+        {radius:8,color:"#fff",weight:2,fillColor:"#0277bd",fillOpacity:1})
+        .addTo(state.map).bindTooltip("Ești aici");
+    }
+    render(); if(cb) cb();
+  },err=>{
+    setStatus(err.code===1 ? "Permisiunea de locație a fost refuzată. Lista merge și fără ea."
+                           : "Locația nu a putut fi determinată. Încearcă din nou afară, cu GPS activ.");
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+$("#nearest").addEventListener("click",()=>{
+  const go=()=>{ const rows=visible(); if(rows.length){ select(rows[0].f.id,true);
+    setStatus("Cea mai apropiată: "+titleOf(rows[0].f)+" · "+fmtDist(rows[0].d)); } };
+  if(state.pos) go(); else locate(go);
+});
+
+/* ---------- căutare, filtre, temă ---------- */
+let deb; $("#search").addEventListener("input",e=>{
+  clearTimeout(deb); deb=setTimeout(()=>{ state.query=e.target.value.trim(); render(); },160);
+});
+[["#f-all","all"],["#f-free","free"],["#f-bottle","bottle"],["#f-ok","ok"]].forEach(([sel,val])=>{
+  $(sel).addEventListener("click",()=>{
+    state.filter=val;
+    document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+    $(sel).setAttribute("aria-pressed","true"); render();
+  });
+});
+function applyTheme(dark){
+  document.body.classList.toggle("dark",dark);
+  $("#theme").textContent=dark?"☀️":"🌙";
+  try{ localStorage.setItem("fantani-theme",dark?"dark":"light"); }catch(e){}
+}
+$("#theme").addEventListener("click",()=>applyTheme(!document.body.classList.contains("dark")));
+(function(){
+  let saved=null; try{ saved=localStorage.getItem("fantani-theme"); }catch(e){}
+  applyTheme(saved ? saved==="dark"
+    : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+})();
+
+initMap();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+[
+ {
+  "id": 9857979428,
+  "lat": 45.7724454,
+  "lon": 21.219551,
+  "address": "Strada Dej",
+  "suburb": "Aradului"
+ },
+ {
+  "id": 1309947387,
+  "lat": 45.7732566,
+  "lon": 21.2245906,
+  "address": "Strada Giorgio Ostrogovich",
+  "suburb": "Aradului"
+ },
+ {
+  "id": 380526512,
+  "lat": 45.7745352,
+  "lon": 21.2212166,
+  "address": "Strada Liege",
+  "suburb": "Aradului",
+  "checkDate": "2023-01-15"
+ },
+ {
+  "id": 14481241808,
+  "lat": 45.7861283,
+  "lon": 21.225642,
+  "address": "Strada Aurora nr. 8",
+  "suburb": "Aradului Vest",
+  "checkDate": "2026-12-11"
+ },
+ {
+  "id": 12216661552,
+  "lat": 45.7536887,
+  "lon": 21.2322807,
+  "address": "Bulevardul Ion C. Brătianu",
+  "suburb": "Bastion",
+  "fee": "no",
+  "bottle": "no",
+  "openingHours": "24/7"
+ },
+ {
+  "id": 13208430436,
+  "lat": 45.7522968,
+  "lon": 21.2362379,
+  "address": "Strada Cezar",
+  "suburb": "Bastion"
+ },
+ {
+  "id": 13208436856,
+  "lat": 45.751958,
+  "lon": 21.2363503,
+  "address": "Strada Cezar",
+  "suburb": "Bastion"
+ },
+ {
+  "id": 4637342248,
+  "lat": 45.7533731,
+  "lon": 21.2380191,
+  "address": "Strada Martir Leontina Bînciu",
+  "suburb": "Bastion",
+  "fee": "no",
+  "bottle": "no",
+  "openingHours": "24/7"
+ },
+ {
+  "id": 3512266673,
+  "lat": 45.7571161,
+  "lon": 21.2143752,
+  "address": "Calea Bogdăneștilor",
+  "suburb": "Blașcovici",
+  "checkDate": "2025-05-10"
+ },
+ {
+  "id": 12962270272,
+  "lat": 45.7522073,
+  "lon": 21.190454,
+  "address": "Strada Adam Müller Guttenbrunn",
+  "suburb": "Blașcovici"
+ },
+ {
+  "id": 12983445164,
+  "lat": 45.7549849,
+  "lon": 21.200913,
+  "address": "Strada Lisabona",
+  "suburb": "Blașcovici"
+ },
+ {
+  "id": 3512278998,
+  "lat": 45.7512873,
+  "lon": 21.2216301,
+  "address": "Bulevardul 16 Decembrie 1989",
+  "suburb": "Cetate",
+  "checkDate": "2022-05-29"
+ },
+ {
+  "id": 13208470154,
+  "lat": 45.7533532,
+  "lon": 21.2308512,
+  "address": "Bulevardul Ion C. Brătianu",
+  "suburb": "Cetate"
+ },
+ {
+  "id": 12487083968,
+  "lat": 45.7489828,
+  "lon": 21.2249613,
+  "address": "Bulevardul Regele Ferdinand I",
+  "suburb": "Cetate"
+ },
+ {
+  "id": 3512275402,
+  "lat": 45.7579145,
+  "lon": 21.2295222,
+  "address": "Piața Unirii",
+  "suburb": "Cetate",
+  "fee": "no"
+ },
+ {
+  "id": 7284237357,
+  "lat": 45.750347,
+  "lon": 21.2315237,
+  "address": "Strada Academician Alexandru Borza",
+  "suburb": "Cetate"
+ },
+ {
+  "id": 3512275401,
+  "lat": 45.7548963,
+  "lon": 21.2268822,
+  "address": "Strada Alba Iulia",
+  "suburb": "Cetate",
+  "fee": "no",
+  "bottle": "yes",
+  "seasonal": "no",
+  "openingHours": "24/7",
+  "checkDate": "2023-05-22"
+ },
+ {
+  "id": 13238901844,
+  "lat": 45.753898,
+  "lon": 21.229048,
+  "address": "Strada Carol Telbisz",
+  "suburb": "Cetate"
+ },
+ {
+  "id": 3512274792,
+  "lat": 45.7564465,
+  "lon": 21.2244234,
+  "address": "Strada Coriolan Brediceanu",
+  "suburb": "Cetate"
+ },
+ {
+  "id": 13198001912,
+  "lat": 45.7300607,
+  "lon": 21.2647133,
+  "address": "Calea Buziașului",
+  "suburb": "Ciarda Roșie",
+  "fee": "no",
+  "bottle": "yes"
+ },
+ {
+  "id": 4191244794,
+  "lat": 45.7314859,
+  "lon": 21.2605144,
+  "address": "Intrarea Saturn",
+  "suburb": "Ciarda Roșie"
+ },
+ {
+  "id": 5169054495,
+  "lat": 45.7319712,
+  "lon": 21.2605323,
+  "name": "AquaStrop",
+  "address": "Strada Electronicii",
+  "suburb": "Ciarda Roșie",
+  "fee": "no",
+  "bottle": "yes",
+  "operator": "AquaStrop"
+ },
+ {
+  "id": 9504683429,
+  "lat": 45.7261698,
+  "lon": 21.2678402,
+  "address": "Strada Nicolae Cocea",
+  "suburb": "Ciarda Roșie",
+  "fee": "no",
+  "bottle": "yes",
+  "seasonal": "no",
+  "openingHours": "24/7"
+ },
+ {
+  "id": 3512253465,
+  "lat": 45.764768,
+  "lon": 21.2230472,
+  "address": "Strada Brândușei",
+  "suburb": "Circumvalațiunii"
+ },
+ {
+  "id": 4637342312,
+  "lat": 45.761697,
+  "lon": 21.2136432,
+  "address": "Strada Gheorghe Lazăr",
+  "suburb": "Circumvalațiunii",
+  "checkDate": "2023-12-27"
+ },
+ {
+  "id": 387463612,
+  "lat": 45.7645909,
+  "lon": 21.2175474,
+  "address": "Strada Teiului",
+  "suburb": "Circumvalațiunii",
+  "checkDate": "2022-02-12"
+ },
+ {
+  "id": 1673836106,
+  "lat": 45.7458712,
+  "lon": 21.2411069,
+  "address": "Aleea F.C. Ripensia",
+  "suburb": "Complex Studențesc"
+ },
+ {
+  "id": 1674041289,
+  "lat": 45.7499889,
+  "lon": 21.2446869,
+  "address": "Strada Mehadia",
+  "suburb": "Complex Studențesc",
+  "checkDate": "2023-08-31"
+ },
+ {
+  "id": 3058729527,
+  "lat": 45.7605638,
+  "lon": 21.2654273,
+  "address": "Strada Frédéric Mistral",
+  "suburb": "Crișan"
+ },
+ {
+  "id": 10536981167,
+  "lat": 45.7772842,
+  "lon": 21.2655307,
+  "address": "Strada Avram Imbroane nr. 31",
+  "suburb": "Cvartal UMT"
+ },
+ {
+  "id": 10992003001,
+  "lat": 45.7761501,
+  "lon": 21.2636492,
+  "address": "Strada Dobrogea",
+  "suburb": "Cvartal UMT"
+ },
+ {
+  "id": 4558802385,
+  "lat": 45.7372342,
+  "lon": 21.2053575,
+  "address": "Aleea Cetinei",
+  "suburb": "Dâmbovița"
+ },
+ {
+  "id": 13375685925,
+  "lat": 45.7327165,
+  "lon": 21.2003567,
+  "address": "Strada Teatrului",
+  "suburb": "Dâmbovița"
+ },
+ {
+  "id": 4485254124,
+  "lat": 45.7459604,
+  "lon": 21.2266934,
+  "address": "Bulevardul Mihai Viteazu",
+  "suburb": "Elisabetin"
+ },
+ {
+  "id": 7279717084,
+  "lat": 45.7467565,
+  "lon": 21.2278113,
+  "address": "Bulevardul Vasile Pârvan",
+  "suburb": "Elisabetin"
+ },
+ {
+  "id": 7135689270,
+  "lat": 45.7465032,
+  "lon": 21.2165015,
+  "address": "Piața Alexandru Mocioni",
+  "suburb": "Elisabetin",
+  "fee": "no"
+ },
+ {
+  "id": 5102262021,
+  "lat": 45.741503,
+  "lon": 21.2261885,
+  "address": "Piața Nicolae Bălcescu",
+  "suburb": "Elisabetin",
+  "fee": "no",
+  "bottle": "yes"
+ },
+ {
+  "id": 12487083962,
+  "lat": 45.7487935,
+  "lon": 21.2235442,
+  "address": "Splaiul Tudor Vladimirescu",
+  "suburb": "Elisabetin"
+ },
+ {
+  "id": 5832098285,
+  "lat": 45.7473203,
+  "lon": 21.2342785,
+  "name": "Izvor biserică",
+  "address": "Strada Béla Bartók",
+  "suburb": "Elisabetin",
+  "fee": "no"
+ },
+ {
+  "id": 4487513650,
+  "lat": 45.7394367,
+  "lon": 21.2323239,
+  "address": "Strada Cozia",
+  "suburb": "Elisabetin",
+  "fee": "no",
+  "bottle": "yes",
+  "openingHours": "24/7",
+  "operator": "Aquatim SA"
+ },
+ {
+  "id": 4575038573,
+  "lat": 45.7420556,
+  "lon": 21.2318592,
+  "address": "Strada Doctor Aurel Cândea",
+  "suburb": "Elisabetin",
+  "fee": "no",
+  "bottle": "yes",
+  "operator": "Aquatim SA"
+ },
+ {
+  "id": 5832072087,
+  "lat": 45.7465874,
+  "lon": 21.2310838,
+  "address": "Strada Plautius Andronescu",
+  "suburb": "Elisabetin"
+ },
+ {
+  "id": 4727239785,
+  "lat": 45.7453397,
+  "lon": 21.2289065,
+  "address": "Strada Traian Lalescu",
+  "suburb": "Elisabetin"
+ },
+ {
+  "id": 5832071290,
+  "lat": 45.7469502,
+  "lon": 21.2295656,
+  "address": "Strada Traian Lalescu",
+  "suburb": "Elisabetin"
+ },
+ {
+  "id": 7858982068,
+  "lat": 45.7556483,
+  "lon": 21.2424815,
+  "address": "Bulevardul 3 August 1919",
+  "suburb": "Fabric"
+ },
+ {
+  "id": 3544038595,
+  "lat": 45.7578231,
+  "lon": 21.2504299,
+  "address": "Piața Traian",
+  "suburb": "Fabric",
+  "checkDate": "2023-08-19"
+ },
+ {
+  "id": 11135947134,
+  "lat": 45.7586218,
+  "lon": 21.2466708,
+  "address": "Strada Abrud",
+  "suburb": "Fabric"
+ },
+ {
+  "id": 11522326742,
+  "lat": 45.7266727,
+  "lon": 21.2134395,
+  "address": "Strada Gavril Musicescu",
+  "suburb": "Fratelia",
+  "fee": "no",
+  "bottle": "yes",
+  "seasonal": "spring;summer;autumn",
+  "openingHours": "24/7"
+ },
+ {
+  "id": 11816949691,
+  "lat": 45.725406,
+  "lon": 21.2092271,
+  "address": "Strada Herculane",
+  "suburb": "Fratelia"
+ },
+ {
+  "id": 13276038682,
+  "lat": 45.7279825,
+  "lon": 21.1814374,
+  "address": "Strada Mircea Hoinic",
+  "suburb": "Freidorf"
+ },
+ {
+  "id": 13276092565,
+  "lat": 45.725855,
+  "lon": 21.1783013,
+  "address": "Strada Podgoriei",
+  "suburb": "Freidorf"
+ },
+ {
+  "id": 13276179948,
+  "lat": 45.720942,
+  "lon": 21.1584154,
+  "address": "Strada Polonă",
+  "suburb": "Freidorf"
+ },
+ {
+  "id": 11139122970,
+  "lat": 45.7637883,
+  "lon": 21.2812163,
+  "address": "Calea Ghirodei",
+  "suburb": "Ghiroda Nouă"
+ },
+ {
+  "id": 4777249223,
+  "lat": 45.7599349,
+  "lon": 21.2770484,
+  "address": "Strada Ismail",
+  "suburb": "Ghiroda Nouă"
+ },
+ {
+  "id": 4483632510,
+  "lat": 45.7333481,
+  "lon": 21.2319865,
+  "address": "Piața Aron Cotruș",
+  "suburb": "Girocului"
+ },
+ {
+  "id": 10124095117,
+  "lat": 45.733468,
+  "lon": 21.234155,
+  "address": "Strada Cosminului",
+  "suburb": "Girocului"
+ },
+ {
+  "id": 14263982473,
+  "lat": 45.729478,
+  "lon": 21.234506,
+  "address": "Strada Măgura",
+  "suburb": "Girocului"
+ },
+ {
+  "id": 13433222989,
+  "lat": 45.7388935,
+  "lon": 21.1967227,
+  "address": "Bulevardul Dâmbovița",
+  "suburb": "Iosefin"
+ },
+ {
+  "id": 3628507514,
+  "lat": 45.7492114,
+  "lon": 21.2088369,
+  "address": "Bulevardul General Ion Dragalina",
+  "suburb": "Iosefin"
+ },
+ {
+  "id": 3512278907,
+  "lat": 45.748818,
+  "lon": 21.1996545,
+  "address": "Strada Gheorghe Barițiu",
+  "suburb": "Iosefin"
+ },
+ {
+  "id": 13989301407,
+  "lat": 45.7508029,
+  "lon": 21.2069725,
+  "address": "Strada Gării nr. 2",
+  "suburb": "Iosefin"
+ },
+ {
+  "id": 3512278976,
+  "lat": 45.740434,
+  "lon": 21.2075726,
+  "address": "Strada Platanilor",
+  "suburb": "Iosefin"
+ },
+ {
+  "id": 1670810379,
+  "lat": 45.7795536,
+  "lon": 21.2372644,
+  "address": "Strada Ion Ionescu de la Brad",
+  "suburb": "Lipovei",
+  "checkDate": "2026-11-12"
+ },
+ {
+  "id": 9859114780,
+  "lat": 45.7720872,
+  "lon": 21.2376089,
+  "address": "Strada Martir Ioan Mariuțac",
+  "suburb": "Lipovei"
+ },
+ {
+  "id": 5169071841,
+  "lat": 45.7776435,
+  "lon": 21.234865,
+  "name": "AquaStrop",
+  "address": "Strada Silistra",
+  "suburb": "Lipovei"
+ },
+ {
+  "id": 10750578618,
+  "lat": 45.7742863,
+  "lon": 21.2455282,
+  "address": "Strada Silistra",
+  "suburb": "Lipovei"
+ },
+ {
+  "id": 10750920189,
+  "lat": 45.7647079,
+  "lon": 21.205468,
+  "address": "Piața Avram Iancu",
+  "suburb": "Mehala",
+  "fee": "no"
+ },
+ {
+  "id": 11834062829,
+  "lat": 45.7590592,
+  "lon": 21.2035687,
+  "address": "Strada Macilor",
+  "suburb": "Mehala"
+ },
+ {
+  "id": 14075509305,
+  "lat": 45.7606379,
+  "lon": 21.2066544,
+  "address": "Strada Martir Petru Domășneanu",
+  "suburb": "Mehala"
+ },
+ {
+  "id": 7280163267,
+  "lat": 45.7406608,
+  "lon": 21.2394072,
+  "address": "Strada Arieș",
+  "suburb": "Olimpia-Stadion",
+  "fee": "no",
+  "bottle": "yes",
+  "seasonal": "spring;summer;autumn",
+  "openingHours": "24/7"
+ },
+ {
+  "id": 13686778440,
+  "lat": 45.750151,
+  "lon": 21.2804234,
+  "address": "Strada Tata Oancea",
+  "suburb": "Plopi"
+ },
+ {
+  "id": 13198064326,
+  "lat": 45.7538664,
+  "lon": 21.2567567,
+  "address": "Strada Lunei",
+  "suburb": "Prințul Turcesc - Lunei"
+ },
+ {
+  "id": 2247695514,
+  "lat": 45.7525889,
+  "lon": 21.252636,
+  "address": "Strada Soarelui",
+  "suburb": "Prințul Turcesc - Lunei"
+ },
+ {
+  "id": 12314277977,
+  "lat": 45.7630325,
+  "lon": 21.1894174,
+  "address": "Strada Mircea cel Bătrân",
+  "suburb": "Ronaț",
+  "operator": "Aquatim"
+ },
+ {
+  "id": 12962279850,
+  "lat": 45.7551495,
+  "lon": 21.1885788,
+  "address": "Strada Tacit",
+  "suburb": "Ronaț"
+ },
+ {
+  "id": 7476741256,
+  "lat": 45.7333399,
+  "lon": 21.2511696,
+  "address": "Aleea Eugen Nagy",
+  "suburb": "Soarelui",
+  "fee": "no",
+  "bottle": "yes",
+  "operator": "AquaStrop"
+ },
+ {
+  "id": 6989287965,
+  "lat": 45.7376043,
+  "lon": 21.2411357,
+  "address": "Strada Doctor Ioan Mureșan",
+  "suburb": "Soarelui",
+  "fee": "yes",
+  "operator": "AquaStrop"
+ },
+ {
+  "id": 2122496581,
+  "lat": 45.7315091,
+  "lon": 21.241348,
+  "address": "Strada Mareșal Constantin Prezan",
+  "suburb": "Soarelui"
+ },
+ {
+  "id": 4483632511,
+  "lat": 45.7354921,
+  "lon": 21.2395068,
+  "address": "Strada Martir Marius Ciopec",
+  "suburb": "Soarelui"
+ },
+ {
+  "id": 2247695627,
+  "lat": 45.7613686,
+  "lon": 21.2597546,
+  "address": "Strada Andrei Șaguna",
+  "suburb": "Telegrafului"
+ },
+ {
+  "id": 1643957599,
+  "lat": 45.7655916,
+  "lon": 21.2596391,
+  "address": "Strada Lugojului",
+  "suburb": "Telegrafului"
+ },
+ {
+  "id": 1643956014,
+  "lat": 45.7676832,
+  "lon": 21.2544902,
+  "address": "Strada Renașterii",
+  "suburb": "Telegrafului"
+ },
+ {
+  "id": 1639607504,
+  "lat": 45.7640344,
+  "lon": 21.2476505,
+  "address": "Strada Telegrafului",
+  "suburb": "Telegrafului"
+ },
+ {
+  "id": 7223418471,
+  "lat": 45.7590256,
+  "lon": 21.225163,
+  "address": "Bulevardul Regele Mihai I",
+  "suburb": "Tipografilor"
+ },
+ {
+  "id": 11169462552,
+  "lat": 45.7614755,
+  "lon": 21.2287107,
+  "address": "Intrarea Doinei",
+  "suburb": "Tipografilor"
+ },
+ {
+  "id": 1639607479,
+  "lat": 45.7619237,
+  "lon": 21.2383486,
+  "address": "Strada Martir Miroslav Todorov",
+  "suburb": "Tipografilor"
+ },
+ {
+  "id": 11135972403,
+  "lat": 45.7599261,
+  "lon": 21.2325047,
+  "address": "Strada Popa Șapcă",
+  "suburb": "Tipografilor"
+ },
+ {
+  "id": 10223547332,
+  "lat": 45.769728,
+  "lon": 21.2160654,
+  "address": "Strada Învățătorului",
+  "suburb": "Torontalului"
+ },
+ {
+  "id": 6822531215,
+  "lat": 45.7410752,
+  "lon": 21.2116497,
+  "address": "Bulevardul 16 Decembrie 1989",
+  "suburb": "Șagului"
+ },
+ {
+  "id": 12115872600,
+  "lat": 45.7319864,
+  "lon": 21.2091239,
+  "address": "Bulevardul Liviu Rebreanu",
+  "suburb": "Șagului"
+ },
+ {
+  "id": 13061718157,
+  "lat": 45.729155,
+  "lon": 21.2274849,
+  "address": "Strada Drubeta",
+  "suburb": "Șagului"
+ },
+ {
+  "id": 4223853696,
+  "lat": 45.7358088,
+  "lon": 21.2125723,
+  "address": "Strada Dumitru Kiriac",
+  "suburb": "Șagului"
+ },
+ {
+  "id": 6252132852,
+  "lat": 45.7285367,
+  "lon": 21.2096657,
+  "address": "Strada Hărniciei",
+  "suburb": "Șagului"
+ },
+ {
+  "id": 13353117766,
+  "lat": 45.7302115,
+  "lon": 21.209547,
+  "address": "Strada Mureș",
+  "suburb": "Șagului"
+ },
+ {
+  "id": 1264085778,
+  "lat": 45.7375101,
+  "lon": 21.2164458,
+  "address": "Strada Russu Șirianu",
+  "suburb": "Șagului"
+ }
+]
