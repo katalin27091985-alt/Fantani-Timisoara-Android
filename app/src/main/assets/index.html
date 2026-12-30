@@ -25,8 +25,8 @@
 <meta name="description" content="Hartă cu fântânile cu apă potabilă din Timișoara: găsește cea mai apropiată fântână, caută după stradă sau cartier și raportează starea ei.">
 <!-- Leaflet 1.9.4 (BSD-2-Clause) + Leaflet.markercluster 1.5.3 (MIT),
      incluse local în vendor/ (cu fișierele LICENSE), ca harta să nu
-     depindă de un CDN. Imaginile Leaflet sunt în vendor/leaflet/images/,
-     relativ la leaflet.css, cum le referă CSS-ul. -->
+     depindă de un CDN. Markerii sunt pini CSS (divIcon, .fpin), fără
+     imaginile PNG implicite Leaflet. -->
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
@@ -127,6 +127,15 @@ footer{padding:6px 16px calc(24px + env(safe-area-inset-bottom));font-size:12.5p
 footer{overflow-wrap:anywhere}
 footer a{color:var(--accent-dark);overflow-wrap:anywhere}
 .leaflet-popup-content{font-size:14px;line-height:1.45;max-width:min(260px,calc(100vw - 80px));overflow-wrap:anywhere}
+/* Marker fântână: pin CSS (divIcon), fără imagini externe — imaginile
+   implicite Leaflet nu ajung în depozit (push-ul acceptă doar text). */
+.fpin-wrap{background:none;border:0}
+.fpin{width:28px;height:28px;box-sizing:border-box;background:#1976d2;
+  border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  box-shadow:0 2px 6px rgba(0,0,0,.45);position:relative}
+.fpin::after{content:"";position:absolute;top:50%;left:50%;width:11px;height:11px;
+  margin:-5.5px 0 0 -5.5px;background:#fff;border-radius:50%}
+.fpin.bad{background:#c62828}
 .quality{margin:12px 0;padding:10px 12px;border:1px solid var(--border,#ccc);border-radius:12px;
   min-width:0;max-width:100%}
 .quality h3{margin:0 0 8px;font-size:15px;overflow-wrap:anywhere}
@@ -1192,10 +1201,36 @@ function render(){
       b.addEventListener("click",e=>{ e.stopPropagation();
         reportStatus(+c.dataset.id,b.dataset.report); render(); }));
   });
+  refreshMarkerIcons(reports);
   syncMarkers(rows.map(r=>r.f.id));
 }
 
 /* ---------- hartă (Leaflet, cu fallback offline) ---------- */
+/* Pin CSS prin divIcon (fără imagini PNG): albastru normal, roșu dacă
+   starea afișată (dominantă comunitară, altfel raportarea locală, ca
+   în badges()) e „nefuncțională”. Elementul de 28px rotit -45° are
+   vârful la ~34px sub marginea de sus, deci anchor [14,34]. */
+const PIN_ICONS={};
+function pinIcon(bad){
+  const k=bad?"bad":"ok";
+  if(!PIN_ICONS[k]) PIN_ICONS[k]=L.divIcon({className:"fpin-wrap",
+    html:'<div class="fpin'+(bad?" bad":"")+'"></div>',
+    iconSize:[28,28],iconAnchor:[14,34],popupAnchor:[0,-32]});
+  return PIN_ICONS[k];
+}
+function markerBad(f,reports){
+  const dom=community.loaded ? dominantStatus(community.byId[f.id]) : null;
+  const shown=dom || (reports[f.id] ? reports[f.id].status : null);
+  return shown==="bad";
+}
+function refreshMarkerIcons(reports){
+  if(typeof L==="undefined" || !state.markers.size) return;
+  FOUNTAINS.forEach(f=>{
+    const m=state.markers.get(f.id); if(!m) return;
+    const bad=markerBad(f,reports);
+    if(m._pinBad!==bad){ m._pinBad=bad; m.setIcon(pinIcon(bad)); }
+  });
+}
 function initMap(){
   if(typeof L==="undefined"){ $("#map-fallback").style.display="flex"; return; }
   const map=L.map("map",{scrollWheelZoom:true}).setView([45.7565,21.2285],13);
@@ -1205,8 +1240,11 @@ function initMap(){
   state.map=map;
   const cluster = (typeof L.markerClusterGroup==="function")
     ? L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:55}) : null;
+  const reports=loadReports();
   FOUNTAINS.forEach(f=>{
-    const m=L.marker([f.lat,f.lon],{title:titleOf(f)});
+    const bad=markerBad(f,reports);
+    const m=L.marker([f.lat,f.lon],{title:titleOf(f),icon:pinIcon(bad)});
+    m._pinBad=bad;
     m.bindPopup("<strong>💧 "+esc(titleOf(f))+"</strong><br>"+esc(addrOf(f))+
       '<br><a href="#" data-open="'+f.id+'">'+esc(t("detailsRoute"))+"</a>");
     m.on("popupopen",e=>{
