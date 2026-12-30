@@ -36,12 +36,29 @@ câmpurile exacte `fountainId` (string), `uid`, `status` (bool),
 `updatedAt == request.time` (serverTimestamp). Ștergerea e interzisă, la fel
 orice altceva. Consecință în interfață: raportarea nu se mai șterge la
 apăsare repetată pe același buton, ci se schimbă cu celălalt buton.
+Consecință de confidențialitate: documentele brute (uid anonim, fântână,
+stare, moment) sunt lizibile de orice utilizator autentificat anonim, nu
+doar agregatul afișat — descris onest în politica de confidențialitate.
+
+Reguli îmbunătățite, pregătite dar **încă nepublicate** (lipire manuală în
+consola Firebase, de către proprietar): `docs/firestore-rules.txt` păstrează
+formatul de mai sus și validează în plus `fountainId` în lista celor 95 de
+ID-uri cunoscute, ca să nu se poată crea raportări pentru fântâni
+inexistente. La adăugarea de fântâni noi, lista din reguli trebuie
+actualizată înainte de sau odată cu versiunea aplicației care le conține.
 
 ## Fluxul în aplicație (`index.html`)
 
-1. La pornire, cu rețea: `signInAnonymously`, apoi citirea tuturor
-   documentelor din `reports` (sunt puține) și agregarea per fântână:
-   număr „funcționează” / „nu funcționează”, cea mai recentă dată.
+1. La pornire, cu rețea: `signInAnonymously`, apoi citirea **ultimelor 2000
+   de raportări** din `reports`, ordonate descrescător după `updatedAt`
+   (`orderBy('updatedAt', 'desc')` + `limit(2000)`) — nu a întregii
+   colecții. Documentele cu `fountainId` necunoscut (nu e printre cele 95 de
+   fântâni din aplicație) sunt **ignorate** la agregare. Agregarea per
+   fântână se face pe client: număr „funcționează” / „nu funcționează”, cea
+   mai recentă dată. Limita de 2000 ține citirea mărginită pe măsură ce
+   colecția crește; dacă raportările relevante depășesc vreodată fereastra
+   asta, agregatul poate pierde raportări vechi — vezi recomandarea de
+   agregare server-side de mai jos.
 2. Afișare în detaliile fântânii (și în cardurile din „Arată toate”), în
    toate cele 8 limbi: ex. „✔ Funcționează — raportat de 3 utilizatori,
    ultima raportare azi”; la raportări contradictorii se arată ambele
@@ -70,13 +87,22 @@ apăsare repetată pe același buton, ci se schimbă cu celălalt buton.
   de inactivitate; un dispozitiv care revine după aceea primește un `uid`
   nou, deci raportarea lui veche rămâne numărată separat. Acceptabil la
   această scară; documentele vechi pot fi curățate manual din consolă.
-- Dacă volumul crește mult (mii de raportări), citirea întregii colecții
-  la pornire trebuie înlocuită cu un agregat (funcție cloud / document de
-  sumar) și eventual App Check.
+- Dacă volumul crește mult (raportările relevante apropiindu-se de fereastra
+  de 2000 citită la pornire), agregarea pe client trebuie înlocuită cu
+  **agregare server-side** (funcție cloud care întreține un document de
+  sumar per fântână, citit de client în locul documentelor brute) și
+  eventual App Check. Rămâne o recomandare viitoare, nu e implementată;
+  ar reduce și expunerea documentelor brute către alți utilizatori, dacă
+  regulile de citire ar fi restrânse atunci la documentul de sumar.
 
 ## Consecințe Google Play (deja reflectate în materiale)
 
-- Politica de confidențialitate descrie raportările anonime prin Firebase.
+- Politica de confidențialitate descrie raportările anonime prin Firebase,
+  inclusiv lizibilitatea documentelor brute de către alți utilizatori
+  autentificați anonim și procedura de ștergere prin e-mail (cu uid sau
+  detaliile raportării).
 - Data Safety: se colectează ID anonim de utilizator + activitate în
-  aplicație (raportări), fără partajare cu terți pentru publicitate,
-  criptat în tranzit; vezi `play-store/data-safety.md`.
+  aplicație (raportări), criptat în tranzit, fără partajare pentru
+  publicitate/urmărire; partajarea către ceilalți utilizatori ai funcției
+  comunitare e declarată prudent, cu nota de interpretare din
+  `play-store/data-safety.md`.

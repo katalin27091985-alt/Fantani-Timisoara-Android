@@ -1,0 +1,109 @@
+// =====================================================================
+// Fântâni Timișoara — reguli Firestore îmbunătățite (gata de lipit)
+// Proiect Firebase: fantani-timisoara-161a8, colecția: reports
+// Generat: 31 decembrie 2026, din docs/fantani-date.json (95 de fântâni).
+//
+// CUM SE LIPESC (manual, de către proprietarul proiectului):
+//   1. https://console.firebase.google.com -> proiectul
+//      fantani-timisoara-161a8 -> Firestore Database -> fila Rules.
+//   2. Înlocuiește tot conținutul editorului cu acest fișier.
+//   3. Apasă Publish. (Opțional, înainte: Rules Playground — verifică un
+//      create valid pe documentul propriu și un create cu fountainId
+//      necunoscut, care trebuie refuzat.)
+//   4. Testează în aplicație: raportare nouă + schimbarea raportării.
+//      Citirea agregatului trebuie să meargă ca înainte.
+//
+// CE SCHIMBĂ FAȚĂ DE REGULILE ACTUALE:
+//   - Păstrează formatul actual: reports/{fountainId}_{uid} =
+//     {fountainId: string, uid, status: bool, updatedAt: serverTimestamp},
+//     citire pentru autentificați (anonim), scriere doar documentul
+//     propriu cu validare de format, ștergere interzisă, restul refuzat.
+//   - NOU: fountainId trebuie să fie unul dintre cele 95 de ID-uri
+//     cunoscute (lista de mai jos), ca să nu se poată crea raportări
+//     pentru fântâni inexistente / ID-uri inventate.
+//   - Mărime: acest fișier are câțiva KB, mult sub limita Firestore
+//     pentru reguli (256 KB), deci lista completă e practică.
+//
+// AVERTISMENT — FÂNTÂNI NOI:
+//   La adăugarea unei fântâni noi în aplicație, adaugă ID-ul ei (string,
+//   ID-ul OpenStreetMap) în lista knownFountain() de mai jos și publică
+//   regulile ÎNAINTE de sau odată cu versiunea aplicației care o conține;
+//   altfel raportările pentru fântâna nouă vor fi refuzate de reguli.
+//   Lista se regenerează din docs/fantani-date.json (câmpul "id", ca
+//   string). La scoaterea unei fântâni, ID-ul poate rămâne în listă
+//   (clientul ignoră fountainId necunoscute) sau se scoate la următoarea
+//   publicare a regulilor.
+//
+// ALTERNATIVĂ (dacă lista ar deveni nepractică, ex. mii de fântâni):
+//   - validare slabă de format: fountainId.matches('^[0-9]{1,20}$')
+//     (permite însă ID-uri inventate), sau
+//   - o colecție separată `fountains/{id}` întreținută de dezvoltator și
+//     exists(/databases/$(database)/documents/fountains/$(fountainId))
+//     în regula de scriere (costă o citire suplimentară per scriere).
+//   La 95 de fântâni lista explicită de mai jos e cea mai simplă și sigură.
+// =====================================================================
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cele 95 de ID-uri cunoscute ale fântânilor (string-uri, ID OSM).
+    function knownFountain(fountainId) {
+      return fountainId in [
+        '9857979428', '1309947387', '380526512', '14481241808', '12216661552', '13208430436',
+        '13208436856', '4637342248', '3512266673', '12962270272', '12983445164', '3512278998',
+        '13208470154', '12487083968', '3512275402', '7284237357', '3512275401', '13238901844',
+        '3512274792', '13198001912', '4191244794', '5169054495', '9504683429', '3512253465',
+        '4637342312', '387463612', '1673836106', '1674041289', '3058729527', '10536981167',
+        '10992003001', '4558802385', '13375685925', '4485254124', '7279717084', '7135689270',
+        '5102262021', '12487083962', '5832098285', '4487513650', '4575038573', '5832072087',
+        '4727239785', '5832071290', '7858982068', '3544038595', '11135947134', '11522326742',
+        '11816949691', '13276038682', '13276092565', '13276179948', '11139122970', '4777249223',
+        '4483632510', '10124095117', '14263982473', '13433222989', '3628507514', '3512278907',
+        '13989301407', '3512278976', '1670810379', '9859114780', '5169071841', '10750578618',
+        '10750920189', '11834062829', '14075509305', '7280163267', '13686778440', '13198064326',
+        '2247695514', '12314277977', '12962279850', '7476741256', '6989287965', '2122496581',
+        '4483632511', '2247695627', '1643957599', '1643956014', '1639607504', '7223418471',
+        '11169462552', '1639607479', '11135972403', '10223547332', '6822531215', '12115872600',
+        '13061718157', '4223853696', '6252132852', '13353117766', '1264085778'
+      ];
+    }
+
+    function validReport(reportId) {
+      let data = request.resource.data;
+      return request.auth != null
+        && data.keys().hasOnly(['fountainId', 'uid', 'status', 'updatedAt'])
+        && data.keys().hasAll(['fountainId', 'uid', 'status', 'updatedAt'])
+        && data.fountainId is string
+        && knownFountain(data.fountainId)
+        && data.uid is string
+        && data.uid == request.auth.uid
+        && data.status is bool
+        && data.updatedAt == request.time
+        && reportId == data.fountainId + '_' + data.uid;
+    }
+
+    match /reports/{reportId} {
+      // Citire (get + list) pentru utilizatori autentificați, inclusiv
+      // anonim: funcția comunitară agregă pe client. Documentele brute
+      // sunt deci lizibile de alți utilizatori autentificați anonim —
+      // descris onest în politica de confidențialitate.
+      allow get, list: if request.auth != null;
+
+      // Creare/actualizare doar a documentului propriu, format exact,
+      // fântână cunoscută, updatedAt = serverTimestamp.
+      allow create, update: if validReport(reportId);
+
+      // Ștergerea din client rămâne interzisă; ștergerea la cerere o
+      // face dezvoltatorul din consolă (vezi politica de
+      // confidențialitate, procedura prin e-mail).
+      allow delete: if false;
+    }
+
+    // Orice altceva e refuzat.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

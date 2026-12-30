@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Harta (tile-uri OpenStreetMap) si incarcarea Leaflet de pe CDN.
-         Lista de fantani functioneaza si offline. -->
+    <!-- Internet doar pentru subresurse: tile-uri OpenStreetMap, raportarile
+         comunitare (Firebase) si actualizarea datelor Aquatim (JSON).
+         Leaflet/MarkerCluster sunt locale, in assets/vendor/ (nu CDN), iar
+         lista de fantani functioneaza si offline.
+         ACCESS_NETWORK_STATE nu e declarat: niciun cod nativ nu-l foloseste
+         (fara ConnectivityManager), iar navigator.onLine din pagina nu cere
+         permisiunea in WebView. Daca vreodata starea online/offline din
+         pagina se dovedeste inexacta pe un dispozitiv, readaugarea ei e o
+         permisiune normala (fara dialog la utilizare) — vezi docs/API36.md. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Doar pentru butonul "Cea mai apropiata" si sortarea dupa distanta.
          Permisiunea se cere la utilizare, nu la pornire. Locatia nu paraseste dispozitivul. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -13,7 +19,7 @@
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"

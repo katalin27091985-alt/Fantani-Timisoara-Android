@@ -110,11 +110,17 @@ gradle bundleRelease      # AAB (semnat doar cu variabilele din docs/SIGNING.md)
 
 ## Semnare debug (test)
 
-APK-ul de test e semnat mereu cu același keystore debug (PKCS12, alias
-`androiddebugkey`, parole standard „android”), încorporat base64 în
-`app/build.gradle` și scris la build în `debug.keystore`. Astfel semnătura
-e identică la fiecare compilare și actualizările se instalează peste
+APK-ul de test e semnat cu un keystore debug propriu (PKCS12, alias
+`androiddebugkey`, parole standard „android”) care **nu mai e în
+repository**: vechea cheie, încorporată base64 în `app/build.gradle` și
+comisă ca `debug.keystore`, era publică, deci compromisă, și a fost
+rotită. Noua cheie ajunge în build doar din secretul GitHub
+`DEBUG_KEYSTORE_BASE64` (decodat de workflow în `debug.keystore` la
+rădăcina repository-ului) sau local prin `DEBUG_KEYSTORE_PATH`; fără ea,
+build-ul folosește semnarea debug implicită Android. Astfel semnătura e
+identică la fiecare compilare CI și actualizările se instalează peste
 versiunea existentă. **Acest keystore e DOAR pentru debug/test, niciodată
 pentru Play Store** – publicarea folosește upload key-ul separat, din
-secrete (vezi `docs/SIGNING.md`). Trecerea de la o versiune semnată cu alt
-keystore cere dezinstalarea o singură dată a versiunii vechi.
+secrete (vezi `docs/SIGNING.md`). Trecerea de la versiunea semnată cu
+vechea cheie publică cere dezinstalarea o singură dată a versiunii vechi
+(raportările locale se pierd, cele comunitare rămân în Firebase).

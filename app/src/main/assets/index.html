@@ -2,12 +2,34 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
+<!-- Content-Security-Policy: pagina rulează din file:///android_asset/.
+     'self' pe origine file: e ambiguu între motoare, de aceea scripturile
+     și stilurile locale (vendor/Leaflet, MarkerCluster) sunt permise și
+     prin schema file:; singurul script extern permis e SDK-ul Firebase
+     de pe www.gstatic.com, încărcat dinamic. 'unsafe-inline' e necesar
+     pentru scriptul și stilul inline ale aplicației (un hash ar trebui
+     regenerat la fiecare editare și ar bloca aplicația la prima
+     nepotrivire) — deci CSP NU oprește un eventual script inline
+     injectat; rolul ei aici e să blocheze sursele externe nepermise,
+     iframe-urile, obiectele, <base> și trimiterea de formulare.
+     connect-src: Aquatim JSON (raw.githubusercontent.com) + Firebase
+     Auth anonim (identitytoolkit + securetoken) + Firestore Lite
+     (firestore.googleapis.com). signInAnonymously nu folosește iframe
+     (acela e pentru popup/redirect/telefon), deci frame-src 'none';
+     dacă se adaugă vreodată autentificare cu popup, CSP trebuie revizuită.
+     img-src: tile-uri OSM + imagini locale Leaflet + data: (pixelul
+     transparent intern Leaflet). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://www.gstatic.com 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: https://tile.openstreetmap.org; connect-src https://raw.githubusercontent.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; font-src 'self' file: data:; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fântâni Timișoara – apă potabilă</title>
 <meta name="description" content="Hartă cu fântânile cu apă potabilă din Timișoara: găsește cea mai apropiată fântână, caută după stradă sau cartier și raportează starea ei.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<!-- Leaflet 1.9.4 (BSD-2-Clause) + Leaflet.markercluster 1.5.3 (MIT),
+     incluse local în vendor/ (cu fișierele LICENSE), ca harta să nu
+     depindă de un CDN. Imaginile Leaflet sunt în vendor/leaflet/images/,
+     relativ la leaflet.css, cum le referă CSS-ul. -->
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
 <style>
 :root{
   --bg:#f4f8fb; --surface:#ffffff; --text:#10222e; --muted:#5a7182;
@@ -229,8 +251,8 @@ body.dark #donate-action a{color:#06222f}
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/markercluster/leaflet.markercluster.js"></script>
 <script>
 "use strict";
 /* CONFIGURARE DONAȚII: completează cu linkul tău de donație
@@ -676,6 +698,34 @@ const FOUNTAINS = [{"id":9857979428,"lat":45.7724454,"lon":21.219551,"address":"
 const AQUATIM_URL="https://raw.githubusercontent.com/katalin27091985-alt/Fantani-Timisoara-Android/main/data/aquatim.json";
 const AQUATIM_CACHE_KEY="fantani-aquatim-v1";
 const AQUATIM_PARAM_NAMES=["Bacterii coliforme","Enterococi","Escherichia coli","Amoniu","Duritate totală","Nitrați","Nitriți","Oxidabilitate","Pesticide","Turbiditate"];
+/* Limitele legale CMA (concentrații maxime admise; duritatea are minim),
+   înglobate în aplicație ca referință. Decizia conform/neconform și
+   textul limitei folosesc DOAR aceste valori: limitele din JSON-ul
+   descărcat sunt validate ca formă, dar ignorate, ca un fișier
+   compromis/greșit să nu poată slăbi (sau întări pe tăcute) pragurile
+   afișate. Dacă legea se schimbă, limitele se actualizează aici,
+   odată cu aplicația — nu prin JSON. Valorile coincid cu fallback-urile
+   din AQUATIM_PARAMS și cu limitele din raportul Aquatim curent,
+   deci afișarea nu se schimbă. */
+const AQUATIM_LEGAL_LIMITS={
+ "Bacterii coliforme":{type:"exact",value:0,display:"0"},
+ "Enterococi":{type:"exact",value:0,display:"0"},
+ "Escherichia coli":{type:"exact",value:0,display:"0"},
+ "Amoniu":{type:"max",value:0.5,display:"0,50"},
+ "Duritate totală":{type:"min",value:5},
+ "Nitrați":{type:"max",value:50,display:"50"},
+ "Nitriți":{type:"max",value:0.5,display:"0,50"},
+ "Oxidabilitate":{type:"max",value:5,display:"5,0"},
+ "Pesticide":{type:"max",value:0.5,display:"0,50"},
+ "Turbiditate":{type:"max",value:5}};
+/* Intervale largi de plauzibilitate per parametru (nu limite legale):
+   o valoare în afara lor e absurdă (eroare de parsare/fișier greșit)
+   și respinge tot JSON-ul, în loc să fie afișată ca măsurătoare. */
+const AQUATIM_VALUE_RANGES={
+ "Bacterii coliforme":[0,100000],"Enterococi":[0,100000],
+ "Escherichia coli":[0,100000],"Amoniu":[0,100],
+ "Duritate totală":[0,100],"Nitrați":[0,500],"Nitriți":[0,50],
+ "Oxidabilitate":[0,100],"Pesticide":[0,100],"Turbiditate":[0,1000]};
 const aquatimData={current:{version:1,
   period:{id:"2026-S1",start:"2026-01",end:"2026-06"},
   sourceUrl:"https://aquatim.ro/media/2131/fpf-timisoara-2026-sem-i.pdf",
@@ -684,9 +734,16 @@ function aquatimStamp(d){
   const t=Date.parse(d.generatedAt);
   return d.period.end+"|"+(isNaN(t)?String(d.generatedAt):new Date(t).toISOString());
 }
-function aquatimValueOk(v){
+function aquatimValueOk(name,v){
   if(typeof v!=="string" && typeof v!=="number") return false;
-  return !isNaN(parseFloat(String(v).replace("<","").replace(",",".")));
+  /* Format strict de raport: număr nenegativ, eventual prefixat cu „<"
+     (sub limita de detecție), zecimale cu virgulă sau punct. Orice
+     altceva (text, negativ, notație științifică) respinge fișierul. */
+  const s=String(v).trim();
+  if(!/^<?\s*\d+(?:[.,]\d+)?$/.test(s)) return false;
+  const n=parseFloat(s.replace("<","").replace(",","."));
+  const r=AQUATIM_VALUE_RANGES[name];
+  return isFinite(n) && (!r || (n>=r[0] && n<=r[1]));
 }
 function validateAquatimData(d){
   try{
@@ -695,15 +752,29 @@ function validateAquatimData(d){
     if(!d.period || !/^\d{4}-(0[1-9]|1[0-2])$/.test(d.period.start||"")
        || !/^\d{4}-(0[1-9]|1[0-2])$/.test(d.period.end||"")
        || d.period.end<d.period.start) return false;
-    if(typeof d.sourceUrl!=="string" || !d.sourceUrl.startsWith("https://aquatim.ro/")) return false;
-    if(isNaN(Date.parse(d.generatedAt))) return false;
+    /* sourceUrl ajunge într-un href: doar https pe domeniul exact
+       aquatim.ro, fără credențiale în URL și fără caractere care ar
+       putea ieși din atribut (spații, ghilimele, <>, backslash,
+       caractere de control) în șirul brut. */
+    if(typeof d.sourceUrl!=="string" || d.sourceUrl.length>500
+       || /[\s"'<>\\\u0000-\u001f\u007f]/.test(d.sourceUrl)) return false;
+    let srcUrl; try{ srcUrl=new URL(d.sourceUrl); }catch(err){ return false; }
+    if(srcUrl.protocol!=="https:" || srcUrl.hostname!=="aquatim.ro"
+       || srcUrl.username || srcUrl.password) return false;
+    /* generatedAt: nici viitor (toleranță 1 zi pentru fus orar/ceas
+       decalat), nici trecut absurd (înainte de 2020). */
+    const genAt=Date.parse(d.generatedAt);
+    if(typeof d.generatedAt!=="string" || isNaN(genAt)
+       || genAt>Date.now()+86400000 || genAt<Date.UTC(2020,0,1)) return false;
+    /* Limitele din JSON: validate doar ca formă, apoi ignorate —
+       decizia folosește AQUATIM_LEGAL_LIMITS (vezi mai sus). */
     if(d.limits!=null){
       if(typeof d.limits!=="object" || Array.isArray(d.limits)) return false;
       for(const name of AQUATIM_PARAM_NAMES){
         const lim=d.limits[name]; if(lim==null) continue;
         if(!["exact","min","max"].includes(lim.type)) return false;
         if(typeof lim.value!=="number" || !isFinite(lim.value)) return false;
-        if(lim.display!=null && typeof lim.display!=="string") return false;
+        if(lim.display!=null && (typeof lim.display!=="string" || lim.display.length>20)) return false;
       }
     }
     if(!d.fountains || typeof d.fountains!=="object" || Array.isArray(d.fountains)) return false;
@@ -719,7 +790,7 @@ function validateAquatimData(d){
       if(e.matchMethod==="geografic"
          && (typeof e.matchDistanceM!=="number" || !isFinite(e.matchDistanceM) || e.matchDistanceM<0)) return false;
       if(!e.values || typeof e.values!=="object") return false;
-      for(const name of AQUATIM_PARAM_NAMES) if(!aquatimValueOk(e.values[name])) return false;
+      for(const name of AQUATIM_PARAM_NAMES) if(!aquatimValueOk(name,e.values[name])) return false;
       if(known.has(id)) matched++;
     }
     /* Gardă împotriva unui fișier greșit/gol: trebuie să se potrivească
@@ -735,7 +806,11 @@ function applyAquatimData(d){
     f.aquatim={name:e.name,values:e.values,matchMethod:e.matchMethod};
     if(typeof e.matchDistanceM==="number") f.aquatim.matchDistanceM=e.matchDistanceM;
   }
-  aquatimData.current=d;
+  /* Păstrăm o copie fără limitele din JSON (ignorate, vezi mai sus)
+     și cu sourceUrl normalizat prin URL (procent-codat), ca href-ul
+     afișat să fie exact URL-ul validat. */
+  aquatimData.current=Object.assign({},d,
+    {limits:null, sourceUrl:new URL(d.sourceUrl).href});
 }
 function aquatimPeriodLabel(){
   const p=aquatimData.current.period;
@@ -747,13 +822,14 @@ function aquatimPeriodLabel(){
   }catch(err){ return p.labelRo || p.id || ""; }
 }
 function aquatimCheck(name,v,fallbackOk){
-  const lim=aquatimData.current.limits && aquatimData.current.limits[name];
+  /* Limita legală înglobată, nu cea din JSON (ignorată la validare). */
+  const lim=AQUATIM_LEGAL_LIMITS[name];
   if(!lim) return fallbackOk(v);
   const n=parseFloat(String(v).replace("<","").replace(",",".")); if(isNaN(n)) return false;
   return lim.type==="min" ? n>=lim.value : lim.type==="max" ? n<=lim.value : n===lim.value;
 }
 function aquatimCmaText(name,cma){
-  const lim=aquatimData.current.limits && aquatimData.current.limits[name];
+  const lim=AQUATIM_LEGAL_LIMITS[name];
   if(lim){
     if(lim.type==="min") return t("min5").replace("5",fmtNum(String(lim.value).replace(".",",")));
     if(name==="Turbiditate") return t("max5").replace("5",fmtNum(String(lim.value).replace(".",",")));
@@ -905,13 +981,35 @@ async function initCommunity(){
     const db = fsM.getFirestore(app);
     community.api = {db:db, doc:fsM.doc, setDoc:fsM.setDoc,
                      serverTimestamp:fsM.serverTimestamp};
-    const snap = await fsM.getDocs(fsM.collection(db,"reports"));
+    /* Citire mărginită: cele mai recente 2000 de raportări, ca un
+       abuz (multe documente) să nu încarce aplicația la fiecare
+       pornire. orderBy pe un singur câmp folosește indexul automat
+       single-field (nu cere index compus); documentele fără
+       updatedAt sunt excluse de orderBy — acceptabil, regulile
+       Firestore cer updatedAt la scriere. Dacă interogarea ordonată
+       eșuează, fallback la citirea simplă, tot mărginită. */
+    let snap;
+    try{
+      snap = await fsM.getDocs(fsM.query(fsM.collection(db,"reports"),
+        fsM.orderBy("updatedAt","desc"), fsM.limit(2000)));
+    }catch(err){
+      snap = await fsM.getDocs(fsM.query(fsM.collection(db,"reports"),
+        fsM.limit(2000)));
+    }
     community.byId={}; community.mine={};
+    const knownIds=new Set(FOUNTAINS.map(f=>String(f.id)));
     snap.forEach(d=>{
       const x=d.data();
-      if(!x || typeof x.fountainId!=="string" || typeof x.status!=="boolean") return;
+      /* Ignoră documentele străine: fântână necunoscută, uid lipsă/
+         absurd, status non-boolean. */
+      if(!x || typeof x.fountainId!=="string" || !knownIds.has(x.fountainId)
+         || typeof x.uid!=="string" || !x.uid || x.uid.length>128
+         || typeof x.status!=="boolean") return;
       const st=x.status?"ok":"bad";
-      const at=(x.updatedAt && x.updatedAt.toMillis) ? x.updatedAt.toMillis() : 0;
+      const atRaw=(x.updatedAt && x.updatedAt.toMillis) ? x.updatedAt.toMillis() : 0;
+      /* Un updatedAt din viitor îndepărtat nu trebuie să câștige
+         departajarea la egalitate pentru totdeauna. */
+      const at=(atRaw>0 && atRaw<=Date.now()+86400000) ? atRaw : 0;
       const agg=commAgg(x.fountainId);
       agg[st]++;
       if(at>=agg.lastAt){ agg.lastAt=at; agg.lastStatus=st; }
@@ -1042,7 +1140,10 @@ function aquatimIssues(f){
     .map(([name,key,unit,cma])=>({name,unit,cma,value:f.aquatim.values[name]}));
 }
 function qualityHtml(f){
-  const src='<p class="src">'+t("source",{period:aquatimPeriodLabel(),sourceUrl:aquatimData.current.sourceUrl})+'</p>';
+  /* period/sourceUrl sunt escape-ate: textul „source" conține markup
+     (<a href="{sourceUrl}">), deci valorile inserate nu trebuie să
+     poată ieși din atribut sau injecta HTML. */
+  const src='<p class="src">'+t("source",{period:esc(aquatimPeriodLabel()),sourceUrl:esc(aquatimData.current.sourceUrl)})+'</p>';
   if(!f.aquatim) return '<div class="quality"><h3>'+esc(t("quality"))+'</h3><p>'+esc(t("noAquatim"))+'</p>'+src+'</div>';
   const rows=AQUATIM_PARAMS.map(([name,key,unit,cma,ok])=>{
     const v=f.aquatim.values[name], good=aquatimCheck(name,v,ok);
