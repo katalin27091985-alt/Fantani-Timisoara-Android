@@ -93,6 +93,7 @@ public class MainActivity extends Activity {
         boolean external = "geo".equals(scheme)
                 || host.endsWith("google.com") && uri.getPath() != null && uri.getPath().startsWith("/maps")
                 || host.endsWith("waze.com")
+                || host.endsWith("revolut.me")
                 || host.endsWith("openstreetmap.org")
                 || host.endsWith("opendatacommons.org");
         if (external) {
