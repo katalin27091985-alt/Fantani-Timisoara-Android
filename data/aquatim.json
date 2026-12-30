@@ -1,0 +1,1062 @@
+{
+ "version": 1,
+ "period": {
+  "id": "2026-S1",
+  "start": "2026-01",
+  "end": "2026-06",
+  "labelRo": "ian–iun 2026"
+ },
+ "sourceUrl": "https://aquatim.ro/media/2131/fpf-timisoara-2026-sem-i.pdf",
+ "sourcePageUrl": "https://aquatim.ro/informa%C8%9Bii-utile/calitatea-apei/f%C3%A2nt%C3%A2ni-publice-forate-timi%C8%99oara/",
+ "generatedAt": "2026-12-30T21:24:38Z",
+ "limits": {
+  "Bacterii coliforme": {
+   "type": "exact",
+   "value": 0,
+   "display": "0",
+   "unit": "nr./100 ml",
+   "unitKey": "unitNr"
+  },
+  "Enterococi": {
+   "type": "exact",
+   "value": 0,
+   "display": "0",
+   "unit": "nr./100 ml",
+   "unitKey": "unitNr"
+  },
+  "Escherichia coli": {
+   "type": "exact",
+   "value": 0,
+   "display": "0",
+   "unit": "nr./100 ml",
+   "unitKey": "unitNr"
+  },
+  "Amoniu": {
+   "type": "max",
+   "value": 0.5,
+   "display": "0,50",
+   "unit": "mg/l",
+   "unitKey": "unitMg"
+  },
+  "Duritate totală": {
+   "type": "min",
+   "value": 5,
+   "unit": "grade germane",
+   "unitKey": "unitDeg"
+  },
+  "Nitrați": {
+   "type": "max",
+   "value": 50,
+   "display": "50",
+   "unit": "mg/l",
+   "unitKey": "unitMg"
+  },
+  "Nitriți": {
+   "type": "max",
+   "value": 0.5,
+   "display": "0,50",
+   "unit": "mg/l",
+   "unitKey": "unitMg"
+  },
+  "Oxidabilitate": {
+   "type": "max",
+   "value": 5,
+   "display": "5,0",
+   "unit": "mg/l",
+   "unitKey": "unitMg"
+  },
+  "Pesticide": {
+   "type": "max",
+   "value": 0.5,
+   "display": "0,50",
+   "unit": "µg/l",
+   "unitKey": "unitUg"
+  },
+  "Turbiditate": {
+   "type": "max",
+   "value": 5,
+   "unit": "NTU",
+   "unitKey": "unitNtu"
+  }
+ },
+ "fountains": {
+  "9857979428": {
+   "name": "Dej",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  },
+  "1309947387": {
+   "name": "Gheorghe Ostrogovich",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  },
+  "380526512": {
+   "name": "Piața Verde",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "5",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   },
+   "matchDistanceM": 56
+  },
+  "3512266673": {
+   "name": "Complex Favorit",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   },
+   "matchDistanceM": 64
+  },
+  "12962270272": {
+   "name": "Taborului",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "16",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,9",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,7"
+   },
+   "matchDistanceM": 41
+  },
+  "3512278998": {
+   "name": "Parc Central",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "13",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   },
+   "matchDistanceM": 91
+  },
+  "3512275402": {
+   "name": "Piața Unirii",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "16",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,0"
+   }
+  },
+  "7284237357": {
+   "name": "Parc Rozelor",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   },
+   "matchDistanceM": 78
+  },
+  "3512275401": {
+   "name": "Alba Iulia",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,9",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  },
+  "3512274792": {
+   "name": "Piața 700",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   },
+   "matchDistanceM": 136
+  },
+  "9504683429": {
+   "name": "N.D. Cocea",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,7"
+   }
+  },
+  "3512253465": {
+   "name": "Brândușei",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  },
+  "4637342312": {
+   "name": "Gheorghe Lazăr",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "16",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  },
+  "1673836106": {
+   "name": "Sala Olimpia",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,2",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   },
+   "matchDistanceM": 59
+  },
+  "1674041289": {
+   "name": "Miorița",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "2",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,7",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   },
+   "matchDistanceM": 52
+  },
+  "3058729527": {
+   "name": "Parc Mistral",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "0,04",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  },
+  "10536981167": {
+   "name": "Avram Imbroane",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "9",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,6"
+   }
+  },
+  "4558802385": {
+   "name": "Parc Clăbucet",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   },
+   "matchDistanceM": 49
+  },
+  "13375685925": {
+   "name": "Lacului",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   },
+   "matchDistanceM": 119
+  },
+  "7135689270": {
+   "name": "Piața Alexandru Mocioni",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  },
+  "5102262021": {
+   "name": "Piața Bălcescu",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  },
+  "5832098285": {
+   "name": "Biserica Studenților",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   },
+   "matchDistanceM": 24
+  },
+  "4487513650": {
+   "name": "Piața Vasile Adamachi",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,9",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   },
+   "matchDistanceM": 50
+  },
+  "4575038573": {
+   "name": "Piața Crucii",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   },
+   "matchDistanceM": 27
+  },
+  "3544038595": {
+   "name": "Piața Traian",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  },
+  "11135947134": {
+   "name": "Abrud",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  },
+  "11522326742": {
+   "name": "Gavril Musicescu",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,2",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  },
+  "13276092565": {
+   "name": "Podgoriei - Ioan Slavici",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "13",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,7",
+    "Pesticide": "<0,1",
+    "Turbiditate": "2,2"
+   }
+  },
+  "13276179948": {
+   "name": "Polonă",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "7",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,9",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  },
+  "11139122970": {
+   "name": "Aleea Ghirodei",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "5",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   },
+   "matchDistanceM": 58
+  },
+  "4483632510": {
+   "name": "Piața Aron Cotruș",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  },
+  "14263982473": {
+   "name": "Măgura",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  },
+  "3512278907": {
+   "name": "Gheorghe Barițiu",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,5"
+   }
+  },
+  "3512278976": {
+   "name": "Platanilor",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,1",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,8"
+   }
+  },
+  "1670810379": {
+   "name": "Ion Ionescu de la Brad",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  },
+  "5169071841": {
+   "name": "Parc Lotusului",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "7",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,1",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   },
+   "matchDistanceM": 76
+  },
+  "10750578618": {
+   "name": "Silistra (Lotusului)",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,6"
+   }
+  },
+  "10750920189": {
+   "name": "Piața Avram Iancu",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,7",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  },
+  "11834062829": {
+   "name": "Macilor",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,6",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,2"
+   }
+  },
+  "7280163267": {
+   "name": "Arieș",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,6"
+   }
+  },
+  "13686778440": {
+   "name": "Tata Oancea",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,8",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,7"
+   }
+  },
+  "13198064326": {
+   "name": "Zona Lunei",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,6"
+   }
+  },
+  "2247695514": {
+   "name": "Soarelui (Șt. O. Iosif)",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,7"
+   }
+  },
+  "12314277977": {
+   "name": "Mircea cel Bătrân",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  },
+  "12962279850": {
+   "name": "Tacit",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "17",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  },
+  "7476741256": {
+   "name": "Martir Eugen Nagy",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  },
+  "2122496581": {
+   "name": "Constantin Prezan",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "9",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,1",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  },
+  "4483632511": {
+   "name": "Martir Marius Ciopec",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  },
+  "1643957599": {
+   "name": "Calea Lugojului",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "0,03",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,0"
+   }
+  },
+  "1643956014": {
+   "name": "Renașterii",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  },
+  "1639607504": {
+   "name": "Telegrafului",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "0,02",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  },
+  "7223418471": {
+   "name": "Parc Botanic",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "21",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   },
+   "matchDistanceM": 133
+  },
+  "11169462552": {
+   "name": "Intrarea Doinei",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "21",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,6",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  },
+  "11135972403": {
+   "name": "Popa Șapcă",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  },
+  "10223547332": {
+   "name": "Învățătorului",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  },
+  "13061718157": {
+   "name": "Mureș-Drubeta",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,6",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   },
+   "matchDistanceM": 24
+  },
+  "4223853696": {
+   "name": "Dumitru Kiriac",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  },
+  "6252132852": {
+   "name": "Hărniciei",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  },
+  "13353117766": {
+   "name": "Piața Doina",
+   "matchMethod": "geografic",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,1",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   },
+   "matchDistanceM": 42
+  },
+  "1264085778": {
+   "name": "Rusu Șirianu",
+   "matchMethod": "nume",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,2",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
+ }
+}

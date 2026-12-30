@@ -75,7 +75,15 @@ Aquatim” și insigna „⚠ Neconformă Aquatim”, care se activează automat
 raport viitor aduce valori peste limite; deocamdată filtrul afișează mesajul
 că nu există fântâni neconforme dintre cele verificate în aplicație.
 
-Actualizarea datelor: interogare Overpass pentru Timișoara
+Actualizarea datelor Aquatim e automată pentru utilizatori: aplicația
+descarcă la pornire `data/aquatim.json` din acest depozit public
+(raw.githubusercontent.com), îl validează și îl folosește dacă e mai nou
+decât datele curente, cu copie salvată local pentru offline și datele
+înglobate ca fallback inițial. La un raport semestrial nou e suficient un
+push cu `data/aquatim.json` actualizat — procedura completă e în
+`docs/AQUATIM-ACTUALIZARE.md`.
+
+Actualizarea datelor despre fântâni: interogare Overpass pentru Timișoara
 (`amenity=drinking_water` + `man_made=water_tap`), reverse geocoding Nominatim
 (max. 1 cerere/secundă), apoi înlocuirea tabloului `FOUNTAINS` din
 `index.html` și a copiei `docs/fantani-date.json`.
