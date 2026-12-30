@@ -4,14 +4,46 @@
   "lat": 45.7724454,
   "lon": 21.219551,
   "address": "Strada Dej",
-  "suburb": "Aradului"
+  "suburb": "Aradului",
+  "aquatim": {
+   "name": "Dej",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 1309947387,
   "lat": 45.7732566,
   "lon": 21.2245906,
   "address": "Strada Giorgio Ostrogovich",
-  "suburb": "Aradului"
+  "suburb": "Aradului",
+  "aquatim": {
+   "name": "Gheorghe Ostrogovich",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 380526512,
@@ -113,7 +145,23 @@
   "lon": 21.2295222,
   "address": "Piața Unirii",
   "suburb": "Cetate",
-  "fee": "no"
+  "fee": "no",
+  "aquatim": {
+   "name": "Piața Unirii",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "16",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,0"
+   }
+  }
  },
  {
   "id": 7284237357,
@@ -132,7 +180,23 @@
   "bottle": "yes",
   "seasonal": "no",
   "openingHours": "24/7",
-  "checkDate": "2023-05-22"
+  "checkDate": "2023-05-22",
+  "aquatim": {
+   "name": "Alba Iulia",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,9",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 13238901844,
@@ -184,14 +248,46 @@
   "fee": "no",
   "bottle": "yes",
   "seasonal": "no",
-  "openingHours": "24/7"
+  "openingHours": "24/7",
+  "aquatim": {
+   "name": "N.D. Cocea",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,7"
+   }
+  }
  },
  {
   "id": 3512253465,
   "lat": 45.764768,
   "lon": 21.2230472,
   "address": "Strada Brândușei",
-  "suburb": "Circumvalațiunii"
+  "suburb": "Circumvalațiunii",
+  "aquatim": {
+   "name": "Brândușei",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  }
  },
  {
   "id": 4637342312,
@@ -199,7 +295,23 @@
   "lon": 21.2136432,
   "address": "Strada Gheorghe Lazăr",
   "suburb": "Circumvalațiunii",
-  "checkDate": "2023-12-27"
+  "checkDate": "2023-12-27",
+  "aquatim": {
+   "name": "Gheorghe Lazăr",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "16",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  }
  },
  {
   "id": 387463612,
@@ -229,14 +341,46 @@
   "lat": 45.7605638,
   "lon": 21.2654273,
   "address": "Strada Frédéric Mistral",
-  "suburb": "Crișan"
+  "suburb": "Crișan",
+  "aquatim": {
+   "name": "Parc Mistral",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "0,04",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  }
  },
  {
   "id": 10536981167,
   "lat": 45.7772842,
   "lon": 21.2655307,
   "address": "Strada Avram Imbroane nr. 31",
-  "suburb": "Cvartal UMT"
+  "suburb": "Cvartal UMT",
+  "aquatim": {
+   "name": "Avram Imbroane",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "9",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,6"
+   }
+  }
  },
  {
   "id": 10992003001,
@@ -279,7 +423,23 @@
   "lon": 21.2165015,
   "address": "Piața Alexandru Mocioni",
   "suburb": "Elisabetin",
-  "fee": "no"
+  "fee": "no",
+  "aquatim": {
+   "name": "Piața Alexandru Mocioni",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 5102262021,
@@ -288,7 +448,23 @@
   "address": "Piața Nicolae Bălcescu",
   "suburb": "Elisabetin",
   "fee": "no",
-  "bottle": "yes"
+  "bottle": "yes",
+  "aquatim": {
+   "name": "Piața Bălcescu",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  }
  },
  {
   "id": 12487083962,
@@ -361,14 +537,46 @@
   "lon": 21.2504299,
   "address": "Piața Traian",
   "suburb": "Fabric",
-  "checkDate": "2023-08-19"
+  "checkDate": "2023-08-19",
+  "aquatim": {
+   "name": "Piața Traian",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 11135947134,
   "lat": 45.7586218,
   "lon": 21.2466708,
   "address": "Strada Abrud",
-  "suburb": "Fabric"
+  "suburb": "Fabric",
+  "aquatim": {
+   "name": "Abrud",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  }
  },
  {
   "id": 11522326742,
@@ -379,7 +587,23 @@
   "fee": "no",
   "bottle": "yes",
   "seasonal": "spring;summer;autumn",
-  "openingHours": "24/7"
+  "openingHours": "24/7",
+  "aquatim": {
+   "name": "Gavril Musicescu",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,2",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  }
  },
  {
   "id": 11816949691,
@@ -400,14 +624,46 @@
   "lat": 45.725855,
   "lon": 21.1783013,
   "address": "Strada Podgoriei",
-  "suburb": "Freidorf"
+  "suburb": "Freidorf",
+  "aquatim": {
+   "name": "Podgoriei - Ioan Slavici",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "13",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,7",
+    "Pesticide": "<0,1",
+    "Turbiditate": "2,2"
+   }
+  }
  },
  {
   "id": 13276179948,
   "lat": 45.720942,
   "lon": 21.1584154,
   "address": "Strada Polonă",
-  "suburb": "Freidorf"
+  "suburb": "Freidorf",
+  "aquatim": {
+   "name": "Polonă",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "7",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,9",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  }
  },
  {
   "id": 11139122970,
@@ -428,7 +684,23 @@
   "lat": 45.7333481,
   "lon": 21.2319865,
   "address": "Piața Aron Cotruș",
-  "suburb": "Girocului"
+  "suburb": "Girocului",
+  "aquatim": {
+   "name": "Piața Aron Cotruș",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  }
  },
  {
   "id": 10124095117,
@@ -442,7 +714,23 @@
   "lat": 45.729478,
   "lon": 21.234506,
   "address": "Strada Măgura",
-  "suburb": "Girocului"
+  "suburb": "Girocului",
+  "aquatim": {
+   "name": "Măgura",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 13433222989,
@@ -463,7 +751,23 @@
   "lat": 45.748818,
   "lon": 21.1996545,
   "address": "Strada Gheorghe Barițiu",
-  "suburb": "Iosefin"
+  "suburb": "Iosefin",
+  "aquatim": {
+   "name": "Gheorghe Barițiu",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,5"
+   }
+  }
  },
  {
   "id": 13989301407,
@@ -477,7 +781,23 @@
   "lat": 45.740434,
   "lon": 21.2075726,
   "address": "Strada Platanilor",
-  "suburb": "Iosefin"
+  "suburb": "Iosefin",
+  "aquatim": {
+   "name": "Platanilor",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,1",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,8"
+   }
+  }
  },
  {
   "id": 1670810379,
@@ -485,7 +805,23 @@
   "lon": 21.2372644,
   "address": "Strada Ion Ionescu de la Brad",
   "suburb": "Lipovei",
-  "checkDate": "2026-11-12"
+  "checkDate": "2026-11-12",
+  "aquatim": {
+   "name": "Ion Ionescu de la Brad",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  }
  },
  {
   "id": 9859114780,
@@ -507,7 +843,23 @@
   "lat": 45.7742863,
   "lon": 21.2455282,
   "address": "Strada Silistra",
-  "suburb": "Lipovei"
+  "suburb": "Lipovei",
+  "aquatim": {
+   "name": "Silistra (Lotusului)",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,6"
+   }
+  }
  },
  {
   "id": 10750920189,
@@ -515,14 +867,46 @@
   "lon": 21.205468,
   "address": "Piața Avram Iancu",
   "suburb": "Mehala",
-  "fee": "no"
+  "fee": "no",
+  "aquatim": {
+   "name": "Piața Avram Iancu",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,7",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 11834062829,
   "lat": 45.7590592,
   "lon": 21.2035687,
   "address": "Strada Macilor",
-  "suburb": "Mehala"
+  "suburb": "Mehala",
+  "aquatim": {
+   "name": "Macilor",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,6",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,2"
+   }
+  }
  },
  {
   "id": 14075509305,
@@ -540,28 +924,92 @@
   "fee": "no",
   "bottle": "yes",
   "seasonal": "spring;summer;autumn",
-  "openingHours": "24/7"
+  "openingHours": "24/7",
+  "aquatim": {
+   "name": "Arieș",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,6"
+   }
+  }
  },
  {
   "id": 13686778440,
   "lat": 45.750151,
   "lon": 21.2804234,
   "address": "Strada Tata Oancea",
-  "suburb": "Plopi"
+  "suburb": "Plopi",
+  "aquatim": {
+   "name": "Tata Oancea",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "0,8",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,7"
+   }
+  }
  },
  {
   "id": 13198064326,
   "lat": 45.7538664,
   "lon": 21.2567567,
   "address": "Strada Lunei",
-  "suburb": "Prințul Turcesc - Lunei"
+  "suburb": "Prințul Turcesc - Lunei",
+  "aquatim": {
+   "name": "Zona Lunei",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,6"
+   }
+  }
  },
  {
   "id": 2247695514,
   "lat": 45.7525889,
   "lon": 21.252636,
   "address": "Strada Soarelui",
-  "suburb": "Prințul Turcesc - Lunei"
+  "suburb": "Prințul Turcesc - Lunei",
+  "aquatim": {
+   "name": "Soarelui (Șt. O. Iosif)",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,7"
+   }
+  }
  },
  {
   "id": 12314277977,
@@ -569,14 +1017,46 @@
   "lon": 21.1894174,
   "address": "Strada Mircea cel Bătrân",
   "suburb": "Ronaț",
-  "operator": "Aquatim"
+  "operator": "Aquatim",
+  "aquatim": {
+   "name": "Mircea cel Bătrân",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "12",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 12962279850,
   "lat": 45.7551495,
   "lon": 21.1885788,
   "address": "Strada Tacit",
-  "suburb": "Ronaț"
+  "suburb": "Ronaț",
+  "aquatim": {
+   "name": "Tacit",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "17",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 7476741256,
@@ -586,7 +1066,23 @@
   "suburb": "Soarelui",
   "fee": "no",
   "bottle": "yes",
-  "operator": "AquaStrop"
+  "operator": "AquaStrop",
+  "aquatim": {
+   "name": "Martir Eugen Nagy",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,4"
+   }
+  }
  },
  {
   "id": 6989287965,
@@ -602,14 +1098,46 @@
   "lat": 45.7315091,
   "lon": 21.241348,
   "address": "Strada Mareșal Constantin Prezan",
-  "suburb": "Soarelui"
+  "suburb": "Soarelui",
+  "aquatim": {
+   "name": "Constantin Prezan",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "9",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,1",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 4483632511,
   "lat": 45.7354921,
   "lon": 21.2395068,
   "address": "Strada Martir Marius Ciopec",
-  "suburb": "Soarelui"
+  "suburb": "Soarelui",
+  "aquatim": {
+   "name": "Martir Marius Ciopec",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,3"
+   }
+  }
  },
  {
   "id": 2247695627,
@@ -623,21 +1151,69 @@
   "lat": 45.7655916,
   "lon": 21.2596391,
   "address": "Strada Lugojului",
-  "suburb": "Telegrafului"
+  "suburb": "Telegrafului",
+  "aquatim": {
+   "name": "Calea Lugojului",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "0,03",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "1,0"
+   }
+  }
  },
  {
   "id": 1643956014,
   "lat": 45.7676832,
   "lon": 21.2544902,
   "address": "Strada Renașterii",
-  "suburb": "Telegrafului"
+  "suburb": "Telegrafului",
+  "aquatim": {
+   "name": "Renașterii",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "15",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,5",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  }
  },
  {
   "id": 1639607504,
   "lat": 45.7640344,
   "lon": 21.2476505,
   "address": "Strada Telegrafului",
-  "suburb": "Telegrafului"
+  "suburb": "Telegrafului",
+  "aquatim": {
+   "name": "Telegrafului",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "0,02",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,1"
+   }
+  }
  },
  {
   "id": 7223418471,
@@ -651,7 +1227,23 @@
   "lat": 45.7614755,
   "lon": 21.2287107,
   "address": "Intrarea Doinei",
-  "suburb": "Tipografilor"
+  "suburb": "Tipografilor",
+  "aquatim": {
+   "name": "Intrarea Doinei",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "21",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,6",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  }
  },
  {
   "id": 1639607479,
@@ -665,14 +1257,46 @@
   "lat": 45.7599261,
   "lon": 21.2325047,
   "address": "Strada Popa Șapcă",
-  "suburb": "Tipografilor"
+  "suburb": "Tipografilor",
+  "aquatim": {
+   "name": "Popa Șapcă",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  }
  },
  {
   "id": 10223547332,
   "lat": 45.769728,
   "lon": 21.2160654,
   "address": "Strada Învățătorului",
-  "suburb": "Torontalului"
+  "suburb": "Torontalului",
+  "aquatim": {
+   "name": "Învățătorului",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "14",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,3",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 6822531215,
@@ -700,14 +1324,46 @@
   "lat": 45.7358088,
   "lon": 21.2125723,
   "address": "Strada Dumitru Kiriac",
-  "suburb": "Șagului"
+  "suburb": "Șagului",
+  "aquatim": {
+   "name": "Dumitru Kiriac",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "0,01",
+    "Oxidabilitate": "1,4",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,5"
+   }
+  }
  },
  {
   "id": 6252132852,
   "lat": 45.7285367,
   "lon": 21.2096657,
   "address": "Strada Hărniciei",
-  "suburb": "Șagului"
+  "suburb": "Șagului",
+  "aquatim": {
+   "name": "Hărniciei",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "11",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,0",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  },
  {
   "id": 13353117766,
@@ -721,6 +1377,22 @@
   "lat": 45.7375101,
   "lon": 21.2164458,
   "address": "Strada Russu Șirianu",
-  "suburb": "Șagului"
+  "suburb": "Șagului",
+  "aquatim": {
+   "name": "Rusu Șirianu",
+   "period": "ian–iun 2026",
+   "values": {
+    "Bacterii coliforme": "0",
+    "Enterococi": "0",
+    "Escherichia coli": "0",
+    "Amoniu": "<0,10",
+    "Duritate totală": "10",
+    "Nitrați": "1",
+    "Nitriți": "<0,01",
+    "Oxidabilitate": "1,2",
+    "Pesticide": "<0,1",
+    "Turbiditate": "0,2"
+   }
+  }
  }
 ]

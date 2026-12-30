@@ -37,6 +37,16 @@ Datele despre fântâni: © contribuitorii
 aplicație. Adresele sunt aproximative; unele fântâni pot fi închise sezonier
 sau pentru întreținere – verifică apa înainte de consum.
 
+Calitatea apei: [Aquatim – Fântâni publice forate Timișoara](https://aquatim.ro/informa%C8%9Bii-utile/calitatea-apei/f%C3%A2nt%C3%A2ni-publice-forate-timi%C8%99oara/),
+PDF semestrul I 2026 (`fpf-timisoara-2026-sem-i.pdf`); apa e analizată de
+DSP Timiș și Laboratorul Control Calitate Apă Aquatim. PDF-ul conține 95 de
+fântâni testate; 42 au fost potrivite prudent, după nume/adresă, cu fântânile
+din aplicație și afișează parametrii (bacterii coliforme, enterococi,
+E. coli, amoniu, duritate totală, nitrați, nitriți, oxidabilitate, pesticide,
+turbiditate) cu limite CMA și indicator conform/neconform. Rezultatele sunt
+semestriale, nu în timp real. Restul fântânilor afișează „Fără date Aquatim
+pentru această fântână”, cu link la pagina oficială.
+
 Actualizarea datelor: interogare Overpass pentru Timișoara
 (`amenity=drinking_water` + `man_made=water_tap`), reverse geocoding Nominatim
 (max. 1 cerere/secundă), apoi înlocuirea tabloului `FOUNTAINS` din
