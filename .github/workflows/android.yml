@@ -1,27 +1,108 @@
-name: Build APK
+name: Android build
+
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  build:
+  # Build de test (debug). Ruleaza si pe pull_request, dar FARA secrete pe
+  # pull_request: pasul de decodare a cheii debug e sarit, iar semnarea
+  # ramane cea debug implicita Android (build-ul nu esueaza fara secret).
+  build-debug:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.13'
+
+      # Cheia debug NU este in repository (vechea cheie publica e
+      # compromisa, vezi docs/SIGNING.md). Daca secretul exista, o decodam
+      # in debug.keystore la radacina repository-ului — adica
+      # ../debug.keystore fata de modulul app/, unde o cauta build.gradle —
+      # si setam DEBUG_KEYSTORE_PATH. Fara secret, semnare debug implicita.
+      - name: Decode debug keystore (daca secretul exista, nu pe pull_request)
+        if: github.event_name != 'pull_request'
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > "$GITHUB_WORKSPACE/debug.keystore"
+            echo "DEBUG_KEYSTORE_PATH=$GITHUB_WORKSPACE/debug.keystore" >> "$GITHUB_ENV"
+            echo "Keystore debug decodat."
+          else
+            echo "Secretul DEBUG_KEYSTORE_BASE64 lipseste: semnare debug implicita."
+          fi
+
       - name: Build debug APK
-        run: gradle assembleDebug
-      - name: Upload APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: Fantani-Timisoara-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: fantani-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  # Build release semnat cu cheia de upload. Job separat care NU ruleaza pe
+  # pull_request, ca secretele de semnare release sa nu fie expuse codului
+  # dintr-un PR. Fara secrete, AAB-ul iese nesemnat (doar pentru verificare).
+  build-release:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      # Keystore-ul de upload NU este in repository. Daca secretele exista,
+      # AAB-ul release iese semnat; altfel iese nesemnat (doar pentru verificare).
+      - name: Decode upload keystore (daca secretul exista)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload-keystore.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload-keystore.jks" >> "$GITHUB_ENV"
+            echo "Keystore de upload decodat."
+          else
+            echo "Secretul ANDROID_KEYSTORE_BASE64 lipseste: AAB nesemnat."
+          fi
+
+      - name: Build release AAB
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle --no-daemon bundleRelease
+
+      - name: Upload release AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: fantani-release-aab
+          path: app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
