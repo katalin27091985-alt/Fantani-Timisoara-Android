@@ -207,6 +207,7 @@ body.dark #donate-action a{color:#06222f}
     <button class="chip" id="f-free" type="button" aria-pressed="false">Gratuite</button>
     <button class="chip" id="f-bottle" type="button" aria-pressed="false">Umplere sticlă</button>
     <button class="chip" id="f-ok" type="button" aria-pressed="false">Raportate funcționale</button>
+    <button class="chip" id="f-bad" type="button" aria-pressed="false">Raportate nefuncționale</button>
     <button class="chip" id="f-aquatim" type="button" aria-pressed="false">Verificată Aquatim</button>
     <button class="chip" id="f-aquatim-bad" type="button" aria-pressed="false">⚠ Neconforme Aquatim</button>
   </div>
@@ -278,7 +279,7 @@ desc:"Hartă cu fântânile cu apă potabilă din Timișoara: găsește cea mai 
 theme:"Comută modul întunecat",lang:"Limbă",searchLabel:"Caută după stradă, cartier sau nume",searchPh:"Caută stradă, cartier sau nume…",
 nearest:"📍 Cea mai apropiată",showAll:"🗺️ Arată toate fântânile pe hartă, cu detalii",
 showAllOn:"🗺️ Toate fântânile sunt afișate — apasă pentru vederea normală",filters:"Filtre",
-fAll:"Toate",fFree:"Gratuite",fBottle:"Umplere sticlă",fOk:"Raportate funcționale",
+fAll:"Toate",fFree:"Gratuite",fBottle:"Umplere sticlă",fOk:"Raportate funcționale",fBad:"Raportate nefuncționale",
 fAquatim:"Verificată Aquatim",fAquatimBad:"⚠ Neconforme Aquatim",
 mapLabel:"Harta fântânilor din Timișoara",
 mapFallback:"Harta nu s-a putut încărca (probabil ești offline).<br>Lista de mai jos funcționează în continuare.",
@@ -324,7 +325,7 @@ desc:"Map of drinking-water fountains in Timișoara: find the nearest fountain, 
 theme:"Toggle dark mode",lang:"Language",searchLabel:"Search by street, neighbourhood or name",searchPh:"Search street, neighbourhood or name…",
 nearest:"📍 Nearest",showAll:"🗺️ Show all fountains on the map, with details",
 showAllOn:"🗺️ All fountains are shown — tap for the normal view",filters:"Filters",
-fAll:"All",fFree:"Free",fBottle:"Bottle filling",fOk:"Reported working",
+fAll:"All",fFree:"Free",fBottle:"Bottle filling",fOk:"Reported working",fBad:"Reported not working",
 fAquatim:"Aquatim-verified",fAquatimBad:"⚠ Aquatim non-compliant",
 mapLabel:"Map of fountains in Timișoara",
 mapFallback:"The map could not load (you are probably offline).<br>The list below still works.",
@@ -370,7 +371,7 @@ desc:"Karte der Trinkwasserbrunnen in Timișoara: finde den nächsten Brunnen, s
 theme:"Dunkelmodus umschalten",lang:"Sprache",searchLabel:"Nach Straße, Stadtteil oder Name suchen",searchPh:"Straße, Stadtteil oder Name suchen…",
 nearest:"📍 Nächster",showAll:"🗺️ Alle Brunnen auf der Karte zeigen, mit Details",
 showAllOn:"🗺️ Alle Brunnen werden gezeigt — tippen für die normale Ansicht",filters:"Filter",
-fAll:"Alle",fFree:"Kostenlos",fBottle:"Flaschenfüllung",fOk:"Als funktionierend gemeldet",
+fAll:"Alle",fFree:"Kostenlos",fBottle:"Flaschenfüllung",fOk:"Als funktionierend gemeldet",fBad:"Als nicht funktionierend gemeldet",
 fAquatim:"Aquatim-geprüft",fAquatimBad:"⚠ Aquatim nicht konform",
 mapLabel:"Karte der Brunnen in Timișoara",
 mapFallback:"Die Karte konnte nicht geladen werden (du bist wahrscheinlich offline).<br>Die Liste unten funktioniert weiterhin.",
@@ -416,7 +417,7 @@ desc:"Temesvár ivóvizes kútjainak térképe: keresd meg a legközelebbi kutat
 theme:"Sötét mód váltása",lang:"Nyelv",searchLabel:"Keresés utca, városrész vagy név szerint",searchPh:"Utca, városrész vagy név keresése…",
 nearest:"📍 Legközelebbi",showAll:"🗺️ Minden kút mutatása a térképen, részletekkel",
 showAllOn:"🗺️ Minden kút látható — koppints a normál nézethez",filters:"Szűrők",
-fAll:"Mind",fFree:"Ingyenes",fBottle:"Palacktöltés",fOk:"Működőként jelentett",
+fAll:"Mind",fFree:"Ingyenes",fBottle:"Palacktöltés",fOk:"Működőként jelentett",fBad:"Nem működőként jelentett",
 fAquatim:"Aquatim-ellenőrzött",fAquatimBad:"⚠ Aquatim nem megfelelő",
 mapLabel:"Temesvár kútjainak térképe",
 mapFallback:"A térkép nem töltődött be (valószínűleg offline vagy).<br>Az alábbi lista továbbra is működik.",
@@ -462,7 +463,7 @@ desc:"Carte des fontaines d'eau potable de Timișoara : trouve la fontaine la pl
 theme:"Basculer le mode sombre",lang:"Langue",searchLabel:"Chercher par rue, quartier ou nom",searchPh:"Chercher une rue, un quartier ou un nom…",
 nearest:"📍 La plus proche",showAll:"🗺️ Afficher toutes les fontaines sur la carte, avec détails",
 showAllOn:"🗺️ Toutes les fontaines sont affichées — touche pour la vue normale",filters:"Filtres",
-fAll:"Toutes",fFree:"Gratuites",fBottle:"Remplissage de bouteille",fOk:"Signalées fonctionnelles",
+fAll:"Toutes",fFree:"Gratuites",fBottle:"Remplissage de bouteille",fOk:"Signalées fonctionnelles",fBad:"Signalées non fonctionnelles",
 fAquatim:"Vérifiée Aquatim",fAquatimBad:"⚠ Non conformes Aquatim",
 mapLabel:"Carte des fontaines de Timișoara",
 mapFallback:"La carte n'a pas pu se charger (tu es probablement hors ligne).<br>La liste ci-dessous fonctionne toujours.",
@@ -508,7 +509,7 @@ desc:"Mappa delle fontane di acqua potabile di Timișoara: trova la fontana più
 theme:"Attiva/disattiva la modalità scura",lang:"Lingua",searchLabel:"Cerca per via, quartiere o nome",searchPh:"Cerca via, quartiere o nome…",
 nearest:"📍 La più vicina",showAll:"🗺️ Mostra tutte le fontane sulla mappa, con dettagli",
 showAllOn:"🗺️ Tutte le fontane sono mostrate — tocca per la vista normale",filters:"Filtri",
-fAll:"Tutte",fFree:"Gratuite",fBottle:"Riempimento bottiglia",fOk:"Segnalate funzionanti",
+fAll:"Tutte",fFree:"Gratuite",fBottle:"Riempimento bottiglia",fOk:"Segnalate funzionanti",fBad:"Segnalate non funzionanti",
 fAquatim:"Verificata Aquatim",fAquatimBad:"⚠ Non conformi Aquatim",
 mapLabel:"Mappa delle fontane di Timișoara",
 mapFallback:"La mappa non si è caricata (probabilmente sei offline).<br>L'elenco qui sotto funziona comunque.",
@@ -554,7 +555,7 @@ desc:"Mapa de las fuentes de agua potable de Timișoara: encuentra la fuente má
 theme:"Cambiar el modo oscuro",lang:"Idioma",searchLabel:"Buscar por calle, barrio o nombre",searchPh:"Buscar calle, barrio o nombre…",
 nearest:"📍 La más cercana",showAll:"🗺️ Mostrar todas las fuentes en el mapa, con detalles",
 showAllOn:"🗺️ Se muestran todas las fuentes — toca para la vista normal",filters:"Filtros",
-fAll:"Todas",fFree:"Gratuitas",fBottle:"Llenado de botella",fOk:"Informadas como funcionales",
+fAll:"Todas",fFree:"Gratuitas",fBottle:"Llenado de botella",fOk:"Informadas como funcionales",fBad:"Informadas como no funcionales",
 fAquatim:"Verificada Aquatim",fAquatimBad:"⚠ No conformes Aquatim",
 mapLabel:"Mapa de las fuentes de Timișoara",
 mapFallback:"El mapa no se pudo cargar (probablemente estás sin conexión).<br>La lista de abajo sigue funcionando.",
@@ -600,7 +601,7 @@ desc:"Карта фонтанів із питною водою в Тімішоа
 theme:"Перемкнути темний режим",lang:"Мова",searchLabel:"Шукати за вулицею, районом або назвою",searchPh:"Шукати вулицю, район або назву…",
 nearest:"📍 Найближчий",showAll:"🗺️ Показати всі фонтани на карті, з деталями",
 showAllOn:"🗺️ Показано всі фонтани — торкнися для звичайного вигляду",filters:"Фільтри",
-fAll:"Усі",fFree:"Безкоштовні",fBottle:"Наповнення пляшки",fOk:"Повідомлені як робочі",
+fAll:"Усі",fFree:"Безкоштовні",fBottle:"Наповнення пляшки",fOk:"Повідомлені як робочі",fBad:"Повідомлені як непрацюючі",
 fAquatim:"Перевірено Aquatim",fAquatimBad:"⚠ Невідповідні Aquatim",
 mapLabel:"Карта фонтанів Тімішоари",
 mapFallback:"Карту не вдалося завантажити (імовірно, ти офлайн).<br>Список нижче й далі працює.",
@@ -663,7 +664,7 @@ function applyLang(){
   $("#show-all").textContent=state.showAll?t("showAllOn"):t("showAll");
   $("#chips").setAttribute("aria-label",t("filters"));
   $("#f-all").textContent=t("fAll"); $("#f-free").textContent=t("fFree");
-  $("#f-bottle").textContent=t("fBottle"); $("#f-ok").textContent=t("fOk");
+  $("#f-bottle").textContent=t("fBottle"); $("#f-ok").textContent=t("fOk"); $("#f-bad").textContent=t("fBad");
   $("#f-aquatim").textContent=t("fAquatim"); $("#f-aquatim-bad").textContent=t("fAquatimBad");
   $("#map").setAttribute("aria-label",t("mapLabel"));
   $("#map-fallback").innerHTML=t("mapFallback");
@@ -931,6 +932,10 @@ function isReportedWorking(f,reports){
   return dominantStatus(community.byId[f.id])==="ok"
       || !!(reports[f.id] && reports[f.id].status==="ok");
 }
+function isReportedNotWorking(f,reports){
+  return dominantStatus(community.byId[f.id])==="bad"
+      || !!(reports[f.id] && reports[f.id].status==="bad");
+}
 function relWhen(ts){
   if(!ts) return "";
   const d=new Date(ts), now=new Date();
@@ -1094,6 +1099,7 @@ function visible(){
     if(state.filter==="aquatim" && !f.aquatim) return false;
     if(state.filter==="aquatim-bad" && !aquatimIssues(f).length) return false;
     if(state.filter==="ok" && !isReportedWorking(f,reports)) return false;
+    if(state.filter==="bad" && !isReportedNotWorking(f,reports)) return false;
     if(q && !norm([f.name,f.address,f.suburb].filter(Boolean).join(" ")).includes(q)) return false;
     return true;
   }).map(f=>({f, d: state.pos ? haversine(state.pos.lat,state.pos.lon,f.lat,f.lon) : null}));
@@ -1364,7 +1370,7 @@ $("#show-all").addEventListener("click",()=>setShowAll(!state.showAll));
 let deb; $("#search").addEventListener("input",e=>{
   clearTimeout(deb); deb=setTimeout(()=>{ state.query=e.target.value.trim(); saveState(); if(state.showAll) setShowAll(false); else render(); },160);
 });
-[["#f-all","all"],["#f-free","free"],["#f-bottle","bottle"],["#f-ok","ok"],["#f-aquatim","aquatim"],["#f-aquatim-bad","aquatim-bad"]].forEach(([sel,val])=>{
+[["#f-all","all"],["#f-free","free"],["#f-bottle","bottle"],["#f-ok","ok"],["#f-bad","bad"],["#f-aquatim","aquatim"],["#f-aquatim-bad","aquatim-bad"]].forEach(([sel,val])=>{
   $(sel).addEventListener("click",()=>{
     if(state.showAll) setShowAll(false);
     state.filter=val; saveState();
